@@ -20,7 +20,7 @@ export default function NotFound() {
             <Link className="btn btn--primary" href="/">
               <span>Kembali ke beranda</span>
             </Link>
-            <a className="btn btn--secondary" href="#">
+            <a className="btn btn--secondary" href="#" data-act="wa">
               <svg
                 className="ic ic-sm"
                 viewBox="0 0 24 24"
