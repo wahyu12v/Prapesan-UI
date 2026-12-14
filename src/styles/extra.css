@@ -1,0 +1,5 @@
+/* Pengganti handler onmouseover/onmouseout inline dari versi HTML statis */
+.hover-muted { transition: background var(--t-fast); }
+.hover-muted:hover { background: var(--muted) !important; }
+.hover-lift { transition: box-shadow var(--t-base); }
+.hover-lift:hover { box-shadow: var(--sh-md) !important; }
