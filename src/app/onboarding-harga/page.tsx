@@ -129,7 +129,7 @@ export default function Page() {
                         <span className="small muted">min. 100 pcs</span>
                       </td>
                       <td>
-                        <button
+                        <button data-act="level-row-remove"
                           className="icon-btn"
                           aria-label="Hapus level Distributor"
                           style={{ width: '34px', height: '34px' }}
@@ -174,7 +174,7 @@ export default function Page() {
                         <span className="small muted">min. 30 pcs</span>
                       </td>
                       <td>
-                        <button
+                        <button data-act="level-row-remove"
                           className="icon-btn"
                           aria-label="Hapus level Agen"
                           style={{ width: '34px', height: '34px' }}
@@ -219,7 +219,7 @@ export default function Page() {
                         <span className="small muted">min. 6 pcs</span>
                       </td>
                       <td>
-                        <button
+                        <button data-act="level-row-remove"
                           className="icon-btn"
                           aria-label="Hapus level Reseller"
                           style={{ width: '34px', height: '34px' }}
@@ -264,7 +264,7 @@ export default function Page() {
                         <span className="small muted">tanpa minimal</span>
                       </td>
                       <td>
-                        <button
+                        <button data-act="level-row-remove"
                           className="icon-btn"
                           aria-label="Hapus level Member"
                           style={{ width: '34px', height: '34px' }}
@@ -288,7 +288,7 @@ export default function Page() {
                 </table>
               </div>
               <div style={{ padding: '12px 16px' }}>
-                <button className="btn btn--ghost btn--sm" type="button">
+                <button data-act="level-row-add" className="btn btn--ghost btn--sm" type="button">
                   <svg
                     className="ic ic-sm"
                     viewBox="0 0 24 24"

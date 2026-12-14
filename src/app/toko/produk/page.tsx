@@ -311,7 +311,7 @@ export default function Page() {
                 XL
               </button>
             </div>
-            <a className="xs semibold mt-2 row gap-1" href="#">
+            <a data-act="size-chart" className="xs semibold mt-2 row gap-1" href="#">
               <svg
                 className="ic ic-sm"
                 viewBox="0 0 24 24"

@@ -135,11 +135,11 @@ export default function Page() {
                 <input type="checkbox" defaultChecked />
                 <span>
                   Saya setuju dengan{' '}
-                  <a className="semibold" href="#" style={{ textDecoration: 'underline' }}>
+                  <a target="_blank" className="semibold" href="/syarat" style={{ textDecoration: 'underline' }}>
                     Syarat Layanan
                   </a>{' '}
                   dan{' '}
-                  <a className="semibold" href="#" style={{ textDecoration: 'underline' }}>
+                  <a target="_blank" className="semibold" href="/privasi" style={{ textDecoration: 'underline' }}>
                     Kebijakan Privasi
                   </a>
                 </span>

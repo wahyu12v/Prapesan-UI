@@ -115,7 +115,7 @@ export default function Page() {
                 <h3 className="h4">Anggota tim</h3>
                 <span className="xs subtle">3 dari 5 kursi paket Usaha terpakai</span>
               </div>
-              <button className="btn btn--primary btn--sm" type="button">
+              <button data-act="team-invite" className="btn btn--primary btn--sm" type="button">
                 <svg
                   className="ic ic-sm"
                   viewBox="0 0 24 24"

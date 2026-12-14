@@ -10,11 +10,11 @@ const NAV: [group: string, items: NavItem[]][] = [
   ['ANALITIK', [['Rekap produksi', 'layers', '/app/rekap'], ['Laporan', 'chart', '/app/laporan']]],
 ];
 
-const NOTIF: [IconName, string, string, string, string, boolean][] = [
-  ['wallet', 'success', 'DP Rp 1.061.000 diterima', 'Nisa Collection · VA BCA', '2 mnt', true],
-  ['eye', 'info', 'Bukti transfer perlu dicek', 'Toko Zahwa · Rp 12.150.000', '14 mnt', true],
-  ['cart', '', '3 pesanan baru', 'PO Lebaran · Batch 2', '1 jam', true],
-  ['user', 'warning', 'Laila Store ingin bergabung', 'Mendaftar sebagai Reseller', '3 jam', false],
+const NOTIF: [IconName, string, string, string, string, boolean, string][] = [
+  ['wallet', 'success', 'DP Rp 1.061.000 diterima', 'Nisa Collection · VA BCA', '2 mnt', true, '/app/tagihan'],
+  ['eye', 'info', 'Bukti transfer perlu dicek', 'Toko Zahwa · Rp 12.150.000', '14 mnt', true, '/app/pesanan-detail'],
+  ['cart', '', '3 pesanan baru', 'PO Lebaran · Batch 2', '1 jam', true, '/app/pesanan'],
+  ['user', 'warning', 'Laila Store ingin bergabung', 'Mendaftar sebagai Reseller', '3 jam', false, '/app/mitra'],
 ];
 
 const cur = (on: boolean) => (on ? ('page' as const) : undefined);
@@ -29,12 +29,12 @@ function NotifPanel() {
       <div className="dropdown__menu dropdown__menu--wide">
         <div className="row between" style={{ padding: '14px 16px' }}>
           <span className="h4">Notifikasi</span>
-          <a className="xs semibold" href="#">
+          <a className="xs semibold" href="#" data-act="notif-read">
             Tandai semua dibaca
           </a>
         </div>
-        {NOTIF.map(([i, tone, a, b, w, unread]) => (
-          <Link key={a} href="/app/pesanan" className={`notif ${unread ? 'is-unread' : ''}`}>
+        {NOTIF.map(([i, tone, a, b, w, unread, href]) => (
+          <Link key={a} href={href} className={`notif ${unread ? 'is-unread' : ''}`}>
             <span className={`icon-box ${tone ? `icon-box--${tone}` : ''} icon-box--sm icon-box--round`}>
               <Icon name={i} size="sm" />
             </span>
@@ -48,7 +48,7 @@ function NotifPanel() {
             </div>
           </Link>
         ))}
-        <a className="row center small semibold" style={{ padding: 12, borderTop: '1px solid var(--border)' }} href="#">
+        <a className="row center small semibold" style={{ padding: 12, borderTop: '1px solid var(--border)' }} href="#" data-act="notif-all">
           Lihat semua notifikasi
         </a>
       </div>
@@ -195,10 +195,10 @@ export default function AppShell({ active, heading, sub, crumbs, headBadge, acti
                     <Icon name="users" size="sm" />
                     Tim &amp; akses
                   </Link>
-                  <a className="dropdown__item" href="#">
+                  <Link className="dropdown__item" href="/bantuan">
                     <Icon name="chat" size="sm" />
                     Bantuan
-                  </a>
+                  </Link>
                   <hr className="divider" style={{ margin: '6px 0' }} />
                   <Link className="dropdown__item dropdown__item--danger" href="/masuk">
                     <Icon name="logout" size="sm" />

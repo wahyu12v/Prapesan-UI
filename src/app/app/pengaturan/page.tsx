@@ -120,7 +120,7 @@ export default function Page() {
                 <span className="avatar avatar--lg avatar--accent" aria-hidden="true">
                   NL
                 </span>
-                <button className="btn btn--secondary btn--sm" type="button">
+                <button data-act="choose-file" data-accept="image/*" data-done="Logo diperbarui" className="btn btn--secondary btn--sm" type="button">
                   <svg
                     className="ic ic-sm"
                     viewBox="0 0 24 24"
@@ -327,6 +327,20 @@ export default function Page() {
               </div>
             </div>
           </section>{' '}
+          <section className="card">
+            <div className="card__head">
+              <div className="stack gap-1">
+                <h3 className="h4">Data demo</h3>
+                <span className="xs subtle">Pesanan, level, keranjang, dan perubahan lain tersimpan di browser ini.</span>
+              </div>
+            </div>
+            <div className="card__body row between wrap gap-3">
+              <p className="small muted">Kembalikan semua data ke contoh awal sebelum presentasi berikutnya.</p>
+              <button className="btn btn--secondary" type="button" data-act="reset-demo">
+                <span>Reset data demo</span>
+              </button>
+            </div>
+          </section>
         </div>
       </div>
     </AppShell>

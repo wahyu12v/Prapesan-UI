@@ -12,7 +12,7 @@ export default function Page() {
       sub={<>Semua pesanan dari mitra, dengan status pembayaran terbaru.</>}
       actions={
         <>
-          <button className="btn btn--secondary" type="button">
+          <button data-act="export" className="btn btn--secondary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -28,7 +28,7 @@ export default function Page() {
             </svg>
             <span>Ekspor</span>
           </button>
-          <button className="btn btn--primary" type="button">
+          <button data-act="order-new" className="btn btn--primary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -84,7 +84,7 @@ export default function Page() {
             </svg>
             <input type="search" placeholder="Cari no. pesanan atau mitra…" aria-label="Cari no. pesanan atau mitra…" />
           </label>
-          <button className="btn btn--secondary btn--sm" type="button">
+          <button data-act="session-menu" className="btn btn--secondary btn--sm" type="button">
             <span>Sesi: Lebaran Batch 2</span>
             <svg
               className="ic ic-sm"
@@ -99,7 +99,7 @@ export default function Page() {
               <path d="m6 9 6 6 6-6" />
             </svg>
           </button>
-          <button className="btn btn--secondary btn--sm" type="button">
+          <button data-act="filter" className="btn btn--secondary btn--sm" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -143,7 +143,7 @@ export default function Page() {
             </svg>
             <span>Kirim pengingat</span>
           </button>
-          <button className="btn btn--secondary btn--sm" type="button">
+          <button data-act="print-labels" className="btn btn--secondary btn--sm" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"

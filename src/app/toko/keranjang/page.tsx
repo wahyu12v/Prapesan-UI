@@ -23,11 +23,10 @@ export default function Page() {
             <div className="stack gap-1 grow">
               <div className="row between start gap-2">
                 <span className="semibold">Gamis Alesha</span>
-                <button
+                <button data-act="cart-remove"
                   className="icon-btn"
                   style={{ width: '32px', height: '32px', border: '0' }}
                   aria-label="Hapus Gamis Alesha"
-                  data-toast={'{"title":"Dihapus dari keranjang","tone":"light","action":"Urungkan"}'}
                 >
                   <svg
                     className="ic ic-sm"
@@ -93,11 +92,10 @@ export default function Page() {
             <div className="stack gap-1 grow">
               <div className="row between start gap-2">
                 <span className="semibold">Khimar Syar'i Nadia</span>
-                <button
+                <button data-act="cart-remove"
                   className="icon-btn"
                   style={{ width: '32px', height: '32px', border: '0' }}
                   aria-label="Hapus Khimar Syar'i Nadia"
-                  data-toast={'{"title":"Dihapus dari keranjang","tone":"light","action":"Urungkan"}'}
                 >
                   <svg
                     className="ic ic-sm"
@@ -163,11 +161,10 @@ export default function Page() {
             <div className="stack gap-1 grow">
               <div className="row between start gap-2">
                 <span className="semibold">Hampers Nastar Premium</span>
-                <button
+                <button data-act="cart-remove"
                   className="icon-btn"
                   style={{ width: '32px', height: '32px', border: '0' }}
                   aria-label="Hapus Hampers Nastar Premium"
-                  data-toast={'{"title":"Dihapus dari keranjang","tone":"light","action":"Urungkan"}'}
                 >
                   <svg
                     className="ic ic-sm"

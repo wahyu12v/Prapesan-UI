@@ -72,7 +72,7 @@ export default function SiteShell({ active, children }: { active?: string; child
               <p className="small" style={{ maxWidth: 320 }}>
                 Sistem pre order untuk UMKM Indonesia: pesanan, tagihan, dan rekap produksi dalam satu tempat.
               </p>
-              <a className="row gap-2 small" href="#">
+              <a className="row gap-2 small" href="#" data-act="wa">
                 <Icon name="chat" size="sm" />
                 Konsultasi via WhatsApp
               </a>
@@ -89,18 +89,18 @@ export default function SiteShell({ active, children }: { active?: string; child
             <div>
               <h4>Untuk</h4>
               <ul>
-                <li><a href="#">Fashion &amp; hijab</a></li>
-                <li><a href="#">Kuliner &amp; hampers</a></li>
-                <li><a href="#">Skincare lokal</a></li>
-                <li><a href="#">Kerajinan</a></li>
+                <li><Link href="/#untuk-siapa">Fashion &amp; hijab</Link></li>
+                <li><Link href="/#untuk-siapa">Kuliner &amp; hampers</Link></li>
+                <li><Link href="/#untuk-siapa">Skincare lokal</Link></li>
+                <li><Link href="/#untuk-siapa">Kerajinan</Link></li>
               </ul>
             </div>
             <div>
               <h4>Bantuan</h4>
               <ul>
-                <li><a href="#">Pusat bantuan</a></li>
-                <li><a href="#">Kebijakan privasi</a></li>
-                <li><a href="#">Syarat layanan</a></li>
+                <li><Link href="/bantuan">Pusat bantuan</Link></li>
+                <li><Link href="/privasi">Kebijakan privasi</Link></li>
+                <li><Link href="/syarat">Syarat layanan</Link></li>
                 <li><Link href="/sitemap">Peta halaman</Link></li>
               </ul>
             </div>

@@ -109,7 +109,7 @@ export default function Page() {
           <div className="row gap-3">
             <span className="badge badge--success">Lunas</span>
             <span className="price">Rp 1.970.000</span>
-            <button className="btn btn--ghost btn--sm" type="button">
+            <button data-act="print-receipt" className="btn btn--ghost btn--sm" type="button">
               <svg
                 className="ic ic-sm"
                 viewBox="0 0 24 24"

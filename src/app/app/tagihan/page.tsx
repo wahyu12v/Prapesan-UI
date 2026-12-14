@@ -133,11 +133,10 @@ export default function Page() {
               <button className="btn btn--secondary" type="button" data-close="">
                 <span>Batal</span>
               </button>
-              <button
+              <button data-act="pay-confirm"
                 className="btn btn--primary"
                 type="button"
                 data-close=""
-                data-toast={'{"title":"Pembayaran dicatat","desc":"INV-0390 · Annisa Hijab"}'}
               >
                 <svg
                   className="ic ic-sm"

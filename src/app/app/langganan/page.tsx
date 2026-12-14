@@ -51,7 +51,7 @@ export default function Page() {
                 </span>
               </div>
               <div className="row wrap gap-3">
-                <button className="btn btn--primary" type="button">
+                <button data-act="plan-activate" className="btn btn--primary" type="button">
                   <span>Aktifkan paket Usaha</span>
                 </button>
                 <Link className="btn btn--secondary" href="/harga">
@@ -102,7 +102,7 @@ export default function Page() {
             <p className="small muted">
               Belum ada metode tersimpan. Tagihan dikirim via email &amp; WhatsApp setiap tanggal 1.
             </p>
-            <button className="btn btn--secondary btn--block" type="button">
+            <button data-act="pay-method" className="btn btn--secondary btn--block" type="button">
               <svg
                 className="ic ic-sm"
                 viewBox="0 0 24 24"

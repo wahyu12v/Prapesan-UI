@@ -3,6 +3,7 @@ import { Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import Interactions from '@/components/Interactions';
 import Motion from '@/components/Motion';
+import Demo from '@/components/Demo';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import '@/styles/components.css';
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <Interactions />
         <Motion />
+        <Demo />
       </body>
     </html>
   );

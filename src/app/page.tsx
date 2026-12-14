@@ -881,7 +881,7 @@ export default function Page() {
                 <h3 className="h4">Rekap produksi</h3>
                 <span className="xs subtle">PO Lebaran · Batch 2 · per 12 Mar 23.59</span>
               </div>
-              <button className="btn btn--secondary btn--sm" type="button">
+              <button data-act="export" data-scope="card" data-file="contoh-rekap-produksi" className="btn btn--secondary btn--sm" type="button">
                 <svg
                   className="ic ic-sm"
                   viewBox="0 0 24 24"
@@ -1552,7 +1552,7 @@ export default function Page() {
               <Link className="btn btn--primary btn--lg" href="/daftar">
                 <span>Coba gratis 14 hari</span>
               </Link>
-              <a className="btn btn--secondary btn--lg" href="#">
+              <a data-act="wa" className="btn btn--secondary btn--lg" href="#">
                 <svg
                   className="ic ic-sm"
                   viewBox="0 0 24 24"

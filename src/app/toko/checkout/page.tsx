@@ -18,7 +18,7 @@ export default function Page() {
           <section className="card">
             <div className="card__head">
               <h2 className="h4">Alamat pengiriman</h2>
-              <button className="card-link">Ubah</button>
+              <button data-act="address-edit" type="button" className="card-link">Ubah</button>
             </div>
             <div className="card__body stack gap-1 small">
               <span className="semibold">Nisa Collection · 0857 •••• 9988</span>

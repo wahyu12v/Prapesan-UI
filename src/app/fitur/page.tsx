@@ -464,7 +464,7 @@ export default function Page() {
               <Link className="btn btn--primary btn--lg" href="/daftar">
                 <span>Coba gratis 14 hari</span>
               </Link>
-              <a className="btn btn--secondary btn--lg" href="#">
+              <a data-act="wa" className="btn btn--secondary btn--lg" href="#">
                 <svg
                   className="ic ic-sm"
                   viewBox="0 0 24 24"

@@ -162,7 +162,7 @@ export default function Page() {
                   />
                 </div>{' '}
                 <div className="row wrap gap-3">
-                  <button className="btn btn--primary" type="button">
+                  <button data-act="invite-wa" className="btn btn--primary" type="button">
                     <svg
                       className="ic ic-sm"
                       viewBox="0 0 24 24"
@@ -177,7 +177,7 @@ export default function Page() {
                     </svg>
                     <span>Kirim ke WhatsApp</span>
                   </button>
-                  <button className="btn btn--secondary" type="button">
+                  <button data-act="choose-file" data-accept=".xlsx,.xls,.csv" data-done="48 kontak diimpor, undangan siap dikirim" className="btn btn--secondary" type="button">
                     <svg
                       className="ic ic-sm"
                       viewBox="0 0 24 24"
@@ -487,7 +487,7 @@ export default function Page() {
                   <rect x="12" y="12" width="5" height="5" rx="1" fill="#FDE68A" stroke="#14213D" strokeWidth=".4" />
                 </svg>
                 <span className="small semibold">Scan untuk gabung</span>
-                <button className="btn btn--secondary btn--sm" type="button">
+                <button data-act="poster-qr" className="btn btn--secondary btn--sm" type="button">
                   <svg
                     className="ic ic-sm"
                     viewBox="0 0 24 24"

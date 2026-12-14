@@ -35,7 +35,7 @@ export default function Page() {
       }
       actions={
         <>
-          <button className="btn btn--secondary" type="button">
+          <button data-act="print-invoice" className="btn btn--secondary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -218,7 +218,7 @@ export default function Page() {
                   <span>7 Mar, 21.40</span>
                 </div>
                 <div className="row gap-3 mt-2">
-                  <button className="btn btn--danger btn--block" type="button">
+                  <button data-act="order-reject" className="btn btn--danger btn--block" type="button">
                     <span>Tolak</span>
                   </button>
                   <button className="btn btn--primary btn--block" type="button" data-loading="Lunas">

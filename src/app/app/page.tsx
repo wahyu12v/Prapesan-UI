@@ -12,7 +12,7 @@ export default function Page() {
       sub={<>Senin, 8 Maret 2027 · PO Lebaran Batch 2 tutup 4 hari lagi</>}
       actions={
         <>
-          <button className="btn btn--secondary" type="button">
+          <button data-act="export" className="btn btn--secondary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"

@@ -39,7 +39,7 @@ export default function Page() {
       </div>{' '}
       <section className="card">
         <nav className="stack" aria-label="Menu akun">
-          <a className="row gap-3" href="#" style={{ padding: '14px 18px' }}>
+          <a data-act="profile-edit" className="row gap-3" href="#" style={{ padding: '14px 18px' }}>
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -67,7 +67,7 @@ export default function Page() {
               <path d="m9 18 6-6-6-6" />
             </svg>
           </a>
-          <a className="row gap-3" href="#" style={{ padding: '14px 18px', borderTop: '1px solid var(--border)' }}>
+          <a data-act="address-edit" className="row gap-3" href="#" style={{ padding: '14px 18px', borderTop: '1px solid var(--border)' }}>
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -127,7 +127,7 @@ export default function Page() {
               <path d="m9 18 6-6-6-6" />
             </svg>
           </Link>
-          <a className="row gap-3" href="#" style={{ padding: '14px 18px', borderTop: '1px solid var(--border)' }}>
+          <a data-act="install-app" className="row gap-3" href="#" style={{ padding: '14px 18px', borderTop: '1px solid var(--border)' }}>
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -155,7 +155,7 @@ export default function Page() {
               <path d="m9 18 6-6-6-6" />
             </svg>
           </a>
-          <a className="row gap-3" href="#" style={{ padding: '14px 18px', borderTop: '1px solid var(--border)' }}>
+          <a data-act="wa" data-text="Halo Kak, saya Nisa Collection, mau tanya soal PO." className="row gap-3" href="#" style={{ padding: '14px 18px', borderTop: '1px solid var(--border)' }}>
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -184,7 +184,7 @@ export default function Page() {
           </a>
           <a
             className="row gap-3"
-            href="#"
+            href="/masuk"
             style={{ padding: '14px 18px', borderTop: '1px solid var(--border)', color: 'var(--danger)' }}
           >
             <svg

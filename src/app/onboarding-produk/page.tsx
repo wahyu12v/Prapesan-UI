@@ -187,7 +187,7 @@ export default function Page() {
               </div>
               <span className="badge badge--success">Siap diimpor</span>
             </div>{' '}
-            <a className="small semibold row gap-2" href="#">
+            <a data-act="template-excel" className="small semibold row gap-2" href="#">
               <svg
                 className="ic ic-sm"
                 viewBox="0 0 24 24"

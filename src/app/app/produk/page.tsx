@@ -286,14 +286,13 @@ export default function Page() {
               </div>
             </div>
             <div className="modal__foot">
-              <button className="btn btn--secondary" type="button" data-close="">
+              <button data-act="product-archive" className="btn btn--secondary" type="button" data-close="">
                 <span>Arsipkan saja</span>
               </button>
-              <button
+              <button data-act="product-delete"
                 className="btn btn--danger"
                 type="button"
                 data-close=""
-                data-toast={'{"title":"Produk dihapus","tone":"light","action":"Urungkan"}'}
               >
                 <span>Hapus permanen</span>
               </button>
@@ -341,7 +340,7 @@ export default function Page() {
             </button>
           </div>
           <span className="grow" />
-          <button className="btn btn--secondary btn--sm" type="button">
+          <button data-act="filter" className="btn btn--secondary btn--sm" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"

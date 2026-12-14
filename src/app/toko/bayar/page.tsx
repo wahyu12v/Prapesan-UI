@@ -413,7 +413,7 @@ export default function Page() {
               <rect x="12" y="12" width="5" height="5" rx="1" fill="#FDE68A" stroke="#14213D" strokeWidth=".4" />
             </svg>
             <span className="small muted t-center">Scan dengan aplikasi e-wallet atau m-banking apa pun.</span>
-            <button className="btn btn--secondary btn--sm" type="button">
+            <button data-act="download-qr" className="btn btn--secondary btn--sm" type="button">
               <svg
                 className="ic ic-sm"
                 viewBox="0 0 24 24"

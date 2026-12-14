@@ -169,11 +169,10 @@ export default function Page() {
               <button className="btn btn--secondary" type="button" data-close="">
                 <span>Batal</span>
               </button>
-              <button
+              <button data-act="export" data-file="rekap-produksi-lebaran-batch-2"
                 className="btn btn--primary"
                 type="button"
                 data-close=""
-                data-toast={'{"title":"Rekap diunduh","desc":"rekap-lebaran-batch-2.xlsx"}'}
               >
                 <svg
                   className="ic ic-sm"

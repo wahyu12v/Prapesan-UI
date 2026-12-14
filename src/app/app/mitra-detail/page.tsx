@@ -35,7 +35,7 @@ export default function Page() {
       }
       actions={
         <>
-          <button className="btn btn--secondary" type="button">
+          <button data-act="wa" data-phone="6285712349988" data-text="Assalamualaikum Kak, ini Rina dari Nurra Label." className="btn btn--secondary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -50,7 +50,7 @@ export default function Page() {
             </svg>
             <span>Hubungi WA</span>
           </button>
-          <button className="btn btn--primary" type="button">
+          <button data-act="mitra-level" className="btn btn--primary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -293,7 +293,7 @@ export default function Page() {
             <div className="stack gap-1">
               <h3 className="h4">Riwayat pesanan</h3>
             </div>
-            <a className="card-link" href="#">
+            <a data-act="export" data-scope="card" className="card-link" href="#">
               Ekspor
               <svg
                 className="ic ic-sm"

@@ -126,7 +126,7 @@ export default function Page() {
               <div className="stack gap-1">
                 <h3 className="h4">2. Produk &amp; kuota</h3>
               </div>
-              <button className="btn btn--secondary btn--sm" type="button">
+              <button data-act="session-pick" className="btn btn--secondary btn--sm" type="button">
                 <svg
                   className="ic ic-sm"
                   viewBox="0 0 24 24"
@@ -211,7 +211,7 @@ export default function Page() {
                         </div>
                       </td>
                       <td>
-                        <button
+                        <button data-act="remove" data-done="Produk dilepas dari sesi"
                           className="icon-btn"
                           style={{ width: '34px', height: '34px' }}
                           aria-label="Hapus Set Zahwa"
@@ -288,7 +288,7 @@ export default function Page() {
                         </div>
                       </td>
                       <td>
-                        <button
+                        <button data-act="remove" data-done="Produk dilepas dari sesi"
                           className="icon-btn"
                           style={{ width: '34px', height: '34px' }}
                           aria-label="Hapus Gamis Kaila Linen"
@@ -365,7 +365,7 @@ export default function Page() {
                         </div>
                       </td>
                       <td>
-                        <button
+                        <button data-act="remove" data-done="Produk dilepas dari sesi"
                           className="icon-btn"
                           style={{ width: '34px', height: '34px' }}
                           aria-label="Hapus Khimar Aisyah Jersey"

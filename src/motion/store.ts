@@ -7,7 +7,8 @@ function visible(el: Element) {
 }
 
 function bounce(badge: Element) {
-  badge.textContent = String((parseInt(badge.textContent || '0', 10) || 0) + 1);
+  const b = badge as HTMLElement; // data-next: jumlah baris keranjang yang sebenarnya (diisi mesin demo)
+  b.textContent = b.dataset.next ?? String((parseInt(b.textContent || '0', 10) || 0) + 1);
   gsap.fromTo(badge, { scale: 1 }, { keyframes: [{ scale: 1.45, duration: 0.14, ease: 'power2.out' }, { scale: 1, duration: 0.6, ease: 'elastic.out(1.2, 0.35)' }] });
 }
 

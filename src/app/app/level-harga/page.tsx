@@ -11,7 +11,7 @@ export default function Page() {
       sub={<>Atur harga untuk tiap level mitra. Berlaku ke semua produk kecuali yang punya harga khusus.</>}
       actions={
         <>
-          <button className="btn btn--primary" type="button">
+          <button data-act="level-add" className="btn btn--primary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"

@@ -8,7 +8,7 @@ export default function Page() {
     <StoreShell active="Akun" back="/toko/akun" heading={<>Notifikasi</>} narrow>
       <section className="card">
         <div className="stack">
-          <a className="row start gap-3" href="#" style={{ padding: '16px 18px', background: 'var(--c-yellow-soft)' }}>
+          <a className="row start gap-3" href="/toko/tagihan" style={{ padding: '16px 18px', background: 'var(--c-yellow-soft)' }}>
             <span className="icon-box icon-box--success icon-box--sm icon-box--round">
               <svg
                 className="ic ic-sm"
@@ -34,7 +34,7 @@ export default function Page() {
           </a>
           <a
             className="row start gap-3"
-            href="#"
+            href="/toko/bayar"
             style={{ padding: '16px 18px', borderTop: '1px solid var(--border)', background: 'var(--c-yellow-soft)' }}
           >
             <span className="icon-box icon-box--warning icon-box--sm icon-box--round">
@@ -62,7 +62,7 @@ export default function Page() {
           </a>
           <a
             className="row start gap-3"
-            href="#"
+            href="/toko"
             style={{ padding: '16px 18px', borderTop: '1px solid var(--border)' }}
           >
             <span className="icon-box icon-box--accent icon-box--sm icon-box--round">
@@ -90,7 +90,7 @@ export default function Page() {
           </a>
           <a
             className="row start gap-3"
-            href="#"
+            href="/toko/pesanan"
             style={{ padding: '16px 18px', borderTop: '1px solid var(--border)' }}
           >
             <span className="icon-box icon-box--sm icon-box--round">

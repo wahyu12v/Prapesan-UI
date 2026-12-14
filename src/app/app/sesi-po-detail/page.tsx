@@ -182,11 +182,10 @@ export default function Page() {
               <button className="btn btn--secondary" type="button" data-close="">
                 <span>Batal</span>
               </button>
-              <button
+              <button data-act="session-close"
                 className="btn btn--primary"
                 type="button"
                 data-close=""
-                data-toast={'{"title":"PO ditutup","desc":"Rekap produksi sudah dikunci"}'}
               >
                 <span>Ya, tutup PO sekarang</span>
               </button>
@@ -295,7 +294,7 @@ export default function Page() {
             <div className="stack gap-1">
               <h3 className="h4">Produk &amp; kuota</h3>
             </div>
-            <button className="btn btn--secondary btn--sm" type="button">
+            <button data-act="session-add-product" className="btn btn--secondary btn--sm" type="button">
               <svg
                 className="ic ic-sm"
                 viewBox="0 0 24 24"
@@ -355,7 +354,7 @@ export default function Page() {
                     </td>
                     <td className="t-right num semibold">Rp 117,8 jt</td>
                     <td>
-                      <button className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
+                      <button data-act="session-row" className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
                         <svg
                           className="ic ic-sm"
                           viewBox="0 0 24 24"
@@ -404,7 +403,7 @@ export default function Page() {
                     </td>
                     <td className="t-right num semibold">Rp 20,6 jt</td>
                     <td>
-                      <button className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
+                      <button data-act="session-row" className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
                         <svg
                           className="ic ic-sm"
                           viewBox="0 0 24 24"
@@ -453,7 +452,7 @@ export default function Page() {
                     </td>
                     <td className="t-right num semibold">Rp 28,1 jt</td>
                     <td>
-                      <button className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
+                      <button data-act="session-row" className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
                         <svg
                           className="ic ic-sm"
                           viewBox="0 0 24 24"
@@ -502,7 +501,7 @@ export default function Page() {
                     </td>
                     <td className="t-right num semibold">Rp 3,7 jt</td>
                     <td>
-                      <button className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
+                      <button data-act="session-row" className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
                         <svg
                           className="ic ic-sm"
                           viewBox="0 0 24 24"
@@ -577,7 +576,7 @@ export default function Page() {
                 </svg>
                 <span className="small truncate grow">nurralabel.prapesan.id/po/lebaran-2</span>
               </div>
-              <button className="btn btn--secondary btn--block" type="button">
+              <button data-act="wa" data-text="PO Lebaran Batch 2 Nurra Label sudah dibuka! Pesan di sini ya Kak: https://nurralabel.prapesan.id/po/lebaran-2" className="btn btn--secondary btn--block" type="button">
                 <svg
                   className="ic ic-sm"
                   viewBox="0 0 24 24"

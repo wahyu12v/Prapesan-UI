@@ -3,3 +3,40 @@
 .hover-muted:hover { background: var(--muted) !important; }
 .hover-lift { transition: box-shadow var(--t-base); }
 .hover-lift:hover { box-shadow: var(--sh-md) !important; }
+
+/* ---------- Mesin demo (src/demo) ---------- */
+/* Form di dialog: dua kolom untuk field pendek */
+.demo-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.demo-form > .field { grid-column: 1 / -1; }
+.demo-form > .field--half { grid-column: auto; }
+@media (max-width: 520px) { .demo-form > .field--half { grid-column: 1 / -1; } }
+.btn.is-loading { pointer-events: none; opacity: .75; }
+
+/* Baris/kartu yang baru berubah disorot sebentar */
+@keyframes demo-flash { from { background-color: var(--c-yellow-soft); box-shadow: inset 3px 0 0 var(--c-gold); } }
+.is-flash, .is-flash > td { animation: demo-flash 1.6s var(--ease-out); }
+
+/* Hapus: memudar dan menyempit sebelum dilepas */
+@keyframes demo-out { to { opacity: 0; translate: 12px 0; } }
+.is-removing { animation: demo-out 220ms var(--ease-in) forwards; pointer-events: none; }
+
+/* Pindah halaman tabel */
+@keyframes demo-page { from { opacity: .35; } }
+.is-paging tbody, .is-paging .product-grid { animation: demo-page 320ms var(--ease-out); }
+
+.is-archived, .is-paused { opacity: .55; }
+.demo-empty { padding: 32px 16px; text-align: center; grid-column: 1 / -1; }
+.demo-empty-row td { padding: 40px 16px !important; }
+.btn.is-active { border-color: var(--primary); box-shadow: var(--ring); }
+
+/* Pratinjau cetak */
+.print-frame { width: 100%; height: min(62vh, 640px); border: 1px solid var(--border); border-radius: var(--r-md); background: #fff; }
+
+/* Daftar notifikasi di dialog */
+.modal .notif { display: flex; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--border); }
+.modal .notif:last-child { border-bottom: 0; }
+
+/* Halaman bantuan / legal */
+.info-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+.info-prose { max-width: 760px; }
+@media (min-width: 960px) { .info-layout:has(.info-aside) { grid-template-columns: minmax(0, 1fr) 320px; } .info-aside { position: sticky; top: 96px; } }

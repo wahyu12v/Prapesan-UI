@@ -25,7 +25,7 @@ export default function Page() {
               Tahun ini
             </button>
           </div>
-          <button className="btn btn--secondary" type="button">
+          <button data-act="export" className="btn btn--secondary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"

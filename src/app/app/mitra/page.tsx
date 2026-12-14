@@ -12,7 +12,7 @@ export default function Page() {
       sub={<>65 mitra · 2 menunggu persetujuan</>}
       actions={
         <>
-          <button className="btn btn--secondary" type="button">
+          <button data-act="export" className="btn btn--secondary" type="button">
             <svg
               className="ic ic-sm"
               viewBox="0 0 24 24"
@@ -516,17 +516,15 @@ export default function Page() {
                 </td>
                 <td>
                   <span className="row gap-2">
-                    <button
+                    <button data-act="mitra-reject"
                       className="btn btn--secondary btn--sm"
                       type="button"
-                      data-toast={'{"title":"Pendaftaran ditolak","tone":"light"}'}
                     >
                       <span>Tolak</span>
                     </button>
-                    <button
+                    <button data-act="mitra-approve"
                       className="btn btn--primary btn--sm"
                       type="button"
-                      data-toast={'{"title":"Laila Store disetujui","desc":"Masuk level Reseller"}'}
                     >
                       <span>Setujui</span>
                     </button>
