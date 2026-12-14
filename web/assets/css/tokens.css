@@ -1,0 +1,71 @@
+/* =========================================================
+   Prapesan · Design tokens
+   Palet: selesaiin.web.id (navy · krem · kuning · emas)
+   Gaya: Soft UI bersih milik Prapesan
+   Pakai variabel ini di mana pun (CSS biasa, Tailwind theme,
+   CSS Modules Next.js, atau Vite di Laravel).
+   ========================================================= */
+:root {
+  /* Warna merek */
+  --c-navy: #14213D;
+  --c-navy-2: #1A294A;
+  --c-navy-3: #0F1A31;
+  --c-cream: #F7F3EA;
+  --c-offwhite: #FDFBF6;
+  --c-yellow: #FDE68A;
+  --c-yellow-soft: #FEF6D8;
+  --c-gold: #F2B705;
+  --c-amber: #A16207;
+
+  /* Semantik */
+  --primary: var(--c-navy);
+  --primary-hover: var(--c-navy-2);
+  --primary-press: var(--c-navy-3);
+  --primary-soft: #E4E8F0;
+  --on-primary: #FFFFFF;
+  --accent: var(--c-yellow);
+  --accent-strong: var(--c-gold);
+  --on-accent: var(--c-navy);
+
+  --bg: var(--c-cream);
+  --surface: #FFFFFF;
+  --surface-2: var(--c-offwhite);
+  --muted: #F1ECE2;
+  --border: #E7E0D2;
+  --border-strong: #D6CDBA;
+
+  --text: var(--c-navy);
+  --text-muted: #5B6475;
+  --text-subtle: #7A8191;
+
+  --success: #1F7A4D; --success-soft: #D7F2E3;
+  --warning: #B45309; --warning-soft: #FEF3C7;
+  --danger:  #B42318; --danger-soft:  #FDE2E0;
+  --info:    #1D4ED8; --info-soft:    #DCEAFE;
+
+  /* Tipografi */
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Radius */
+  --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-full: 999px;
+
+  /* Bayangan */
+  --sh-xs: 0 1px 2px rgba(20,33,61,.06);
+  --sh-sm: 0 1px 2px rgba(20,33,61,.05), 0 2px 6px rgba(20,33,61,.05);
+  --sh-md: 0 1px 2px rgba(20,33,61,.05), 0 12px 32px -8px rgba(20,33,61,.16);
+  --sh-lg: 0 30px 60px -12px rgba(20,33,61,.35);
+  --ring: 0 0 0 4px rgba(20,33,61,.12);
+
+  /* Jarak & ukuran */
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+  --container: 1200px;
+
+  /* Gerak */
+  --t-fast: 120ms; --t-base: 200ms; --t-slow: 320ms;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --ease-in: cubic-bezier(.4,0,1,1);
+}

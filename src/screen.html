@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Prapesan screen</title>
+<link rel="stylesheet" href="base.css">
+<script src="ui.js"></script><script src="landing.js"></script><script src="auth.js"></script><script src="dash.js"></script><script src="dash2.js"></script><script src="mobile.js"></script><script src="extra.js"></script><script src="modals.js"></script><script src="anim.js"></script>
+</head><body>
+<script>
+const k = new URLSearchParams(location.search).get('s');
+if (k && S[k]) { document.body.innerHTML = S[k].html(); document.body.style.width = S[k].w + 'px'; }
+else document.body.innerHTML = '<div style="padding:24px;font:14px sans-serif">' + Object.keys(S).map(x => `<a href="?s=${x}">${x}</a>`).join('<br>') + '</div>';
+</script></body></html>
