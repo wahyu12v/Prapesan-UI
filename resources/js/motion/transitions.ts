@@ -14,7 +14,7 @@ const crossFades = 'CSSViewTransitionRule' in window;
 const SKIP = '[data-open],[data-close],[data-toast],[data-copy],[data-loading],[data-act],[target],[download],.pager a';
 
 /** Umpan balik seketika saat link internal diklik. Perpindahannya sendiri tetap diurus browser. */
-export function watchLinks(onLeave?: (a: HTMLAnchorElement) => void) {
+export function watchLinks() {
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
@@ -22,7 +22,6 @@ export function watchLinks(onLeave?: (a: HTMLAnchorElement) => void) {
     const url = new URL(a.href);
     if (url.origin !== location.origin || url.pathname === location.pathname) return;
     setDirection(a.getAttribute('aria-label') === 'Kembali' ? -1 : 1);
-    onLeave?.(a);
     // Browser tanpa transisi antarhalaman: isi memudar sambil halaman berikutnya dimuat
     if (!crossFades) gsap.to(stage(), { autoAlpha: 0, duration: M.exit, ease: M.easeExit, overwrite: true });
   });

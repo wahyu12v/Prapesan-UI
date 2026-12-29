@@ -62,10 +62,6 @@ class AuthController extends Controller
         $user = $request->user();
         $user->forceFill(['last_active_at' => now(), 'invited_at' => null])->save();
 
-        return redirect()->intended(route($user->role === Role::Reseller ? 'toko.catalog' : 'app.dashboard'))->with('toast', [
-            'title' => "Masuk sebagai {$user->name}",
-            'desc' => $user->role->value.(config('prapesan.demo') ? ' · data contoh Nurra Label' : ''),
-            'tone' => 'light',
-        ]);
+        return redirect()->intended(route($user->role === Role::Reseller ? 'toko.catalog' : 'app.dashboard'));
     }
 }

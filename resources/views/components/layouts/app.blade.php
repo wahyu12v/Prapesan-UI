@@ -43,6 +43,9 @@
                     @foreach ($items as [$label, $icon, $route, $count])
                         @continue($route === 'app.reports' && ! $user->role->canSeeRevenue())
                         <a class="nav-item" href="{{ route($route) }}" @if ($label === $active) aria-current="page" @endif>
+                            @if ($label === $active)
+                                <span class="nav-pill" aria-hidden="true"></span>
+                            @endif
                             <x-icon :name="$icon" />
                             <span>{{ $label }}</span>
                             @if ($count)
@@ -125,7 +128,7 @@
             @endunless
         </nav>
     </div>
-    {{ $modals }}
+    <div data-part="modals">{{ $modals }}</div>
     @unless ($isWarehouse)
         <x-command-palette />
     @endunless

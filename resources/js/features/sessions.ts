@@ -68,8 +68,9 @@ document.addEventListener('change', (e) => {
   if (scheme.name !== 'skema') return;
   $<HTMLInputElement>('[name="deposit_percent"]')!.value = scheme.value;
 });
-const table = $('[data-session-products]');
-if (table) new MutationObserver(updateSummary).observe(table, { childList: true });
+const watchProducts = () => { const table = $('[data-session-products]'); if (table) new MutationObserver(updateSummary).observe(table, { childList: true }); };
+watchProducts();
+document.addEventListener('prapesan:swap', (e) => { if ((e as CustomEvent<HTMLElement>).detail.dataset.part === 'main') watchProducts(); });
 
 function saveSession(el: HTMLElement) {
   if (el.classList.contains('is-loading')) return;

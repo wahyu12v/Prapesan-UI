@@ -10,10 +10,12 @@ import { bindActions } from './features/actions';
 import { startInteractions } from './interactions';
 import { startLists } from './lib/live';
 import { toast } from './lib/ui';
+import { startVisits } from './lib/visit';
 import { startMotion } from './motion';
 
 startInteractions();
 startLists();
+startVisits();
 bindActions();
 startMotion();
 

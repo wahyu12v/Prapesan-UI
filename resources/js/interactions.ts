@@ -8,6 +8,7 @@
 import { $, $$, bump, closeDialog, confetti, lockScroll, openDialog, reduced, rp, toast, type ToastOpt } from './lib/ui';
 import { send, type Reply } from './lib/http';
 import { refresh } from './lib/live';
+import { go } from './lib/visit';
 import { fail } from './features/actions';
 
 /** Listener yang didelegasikan dari document: cukup dipasang sekali. */
@@ -321,7 +322,7 @@ export function startInteractions() {
   bindWithin(document);
   document.addEventListener('change', (e) => {
     const select = (e.target as Element).closest<HTMLSelectElement>('select[data-go]');
-    if (select) location.assign(select.value);
+    if (select) go(select.value);
   });
   document.addEventListener('prapesan:swap', (e) => {
     const part = (e as CustomEvent<HTMLElement>).detail;
@@ -349,6 +350,7 @@ export function startInteractions() {
     document.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-sidebar-toggle]')) setSidebar(!sb?.classList.contains('is-open')); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sb?.classList.contains('is-open')) setSidebar(false); });
     bd?.addEventListener('click', () => setSidebar(false));
+    document.addEventListener('prapesan:visit', () => { if (sb?.classList.contains('is-open')) setSidebar(false); });
 
   const cmdk = document.getElementById('cmdk') as HTMLDialogElement | null;
   if (cmdk) commandPalette(cmdk);

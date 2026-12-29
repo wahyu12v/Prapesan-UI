@@ -1,4 +1,4 @@
-// Dashboard owner: grafik tumbuh, progres terisi, angka berjalan, dan "pill" navigasi sidebar yang meluncur.
+// Dashboard owner: grafik tumbuh, progres terisi, angka berjalan.
 import { $, $$, countUp, gsap, M, softEntry } from './core';
 
 function data() {
@@ -9,51 +9,14 @@ function data() {
   return tl;
 }
 
-/** Pill navigasi: satu latar yang bergeser ke item aktif, bukan latar yang "melompat". */
-const NAV = '.sidebar nav';
-function placePill(pill: HTMLElement, item: Element | null, animate: boolean) {
-  const nav = pill.parentElement!;
-  if (!item || item.closest('.sidebar__foot') || !nav.contains(item)) {
-    gsap.to(pill, { autoAlpha: 0, duration: 0.15 });
-    return;
-  }
-  const n = nav.getBoundingClientRect(), r = item.getBoundingClientRect();
-  const to = { y: r.top - n.top + nav.scrollTop, height: r.height, autoAlpha: 1 };
-  if (animate) gsap.to(pill, { ...to, duration: 0.5, ease: 'expo.out', overwrite: true });
-  else gsap.set(pill, to);
-}
-
 const INTRO = 'prapesan-nav-intro';
-function navPill() {
-  const nav = $(NAV);
-  if (!nav) return;
-  let pill = $<HTMLElement>('.nav-pill', nav);
-  if (!pill) {
-    pill = document.createElement('span');
-    pill.className = 'nav-pill';
-    pill.setAttribute('aria-hidden', 'true');
-    nav.append(pill); // di akhir: tidak mengganggu urutan menu
-  }
-  nav.classList.add('has-pill');
-  placePill(pill, $('.nav-item[aria-current="page"]', nav), false);
+function navIntro() {
   if (sessionStorage.getItem(INTRO)) return;
   sessionStorage.setItem(INTRO, '1'); // daftar menu hanya dianimasikan saat pertama kali dashboard dibuka
-  gsap.from($$('.nav-item', nav), { x: -10, autoAlpha: 0, duration: 0.6, stagger: 0.025, ease: M.easeSoft, clearProps: 'transform,opacity,visibility' });
+  gsap.from($$('.sidebar__nav .nav-item'), { x: -10, autoAlpha: 0, duration: 0.6, stagger: 0.025, ease: M.easeSoft, clearProps: 'transform,opacity,visibility' });
 }
-
-/** Dipanggil saat link sidebar diklik: pill meluncur ke tujuan selagi halaman keluar. */
-export function onNavLeave(a: HTMLAnchorElement) {
-  if (!a.matches('.nav-item')) return;
-  const pill = $<HTMLElement>(`${NAV} .nav-pill`);
-  $$('.sidebar .nav-item[aria-current]').forEach((n) => n.removeAttribute('aria-current'));
-  a.setAttribute('aria-current', 'page');
-  if (pill) placePill(pill, a, true);
-}
-
-/** Dipanggil lagi setelah isi sidebar diperbarui dari server. */
-export { navPill };
 
 export function dashboard() {
-  navPill();
+  navIntro();
   if (!softEntry()) data();
 }

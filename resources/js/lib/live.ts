@@ -8,19 +8,29 @@ import { h, showDialog } from './dialog';
 const PAGE_PARTS = ['main', 'sidebar', 'store-nav', 'tabbar'];
 let request: AbortController | null = null;
 
-async function swap(url: string, wanted: (name: string) => boolean) {
+/** Batalkan permintaan halaman sebelumnya; hanya yang terakhir boleh mengubah layar. */
+export function takeTurn() {
   request?.abort();
-  const current = (request = new AbortController());
-  const res = await fetch(url, { headers: { Accept: 'text/html' }, signal: current.signal });
+  request = new AbortController();
+  return request.signal;
+}
+
+/** Tukar isi bagian bernama sama. Semua ditukar dulu, baru interaksinya dipasang. */
+export function swapParts(doc: Document, wanted: (name: string) => boolean) {
+  $$('[data-part]').filter((el) => wanted(el.dataset.part!)).filter((el) => {
+    const next = $(`[data-part="${el.dataset.part}"]`, doc);
+    if (next) el.replaceChildren(...next.childNodes);
+    return next;
+  }).forEach((el) => document.dispatchEvent(new CustomEvent('prapesan:swap', { detail: el })));
+}
+
+async function swap(url: string, wanted: (name: string) => boolean) {
+  const signal = takeTurn();
+  const res = await fetch(url, { headers: { Accept: 'text/html' }, signal });
   if (!res.ok || res.redirected) { location.assign(url); return; }
   const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-  if (current.signal.aborted) return;
-  $$('[data-part]').filter((el) => wanted(el.dataset.part!)).forEach((el) => {
-    const next = $(`[data-part="${el.dataset.part}"]`, doc);
-    if (!next) return;
-    el.replaceChildren(...next.childNodes);
-    document.dispatchEvent(new CustomEvent('prapesan:swap', { detail: el }));
-  });
+  if (signal.aborted) return;
+  swapParts(doc, wanted);
 }
 
 const ignoreAbort = (error: unknown) => {
@@ -77,7 +87,7 @@ export function startLists() {
     const input = (e.target as Element).closest<HTMLInputElement>('input[data-param]');
     if (!input) return;
     clearTimeout(timer);
-    timer = setTimeout(() => setParams({ [input.dataset.param!]: input.value.trim() }), 250);
+    timer = setTimeout(() => { if (input.isConnected) setParams({ [input.dataset.param!]: input.value.trim() }); }, 250);
   });
   document.addEventListener('click', (e) => {
     const target = e.target as Element;

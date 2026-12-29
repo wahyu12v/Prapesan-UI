@@ -118,14 +118,21 @@ button.search:hover { border-color: var(--border-strong); }
 .icon-btn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); border: 1px solid transparent; background: var(--surface); color: var(--text-muted); box-shadow: var(--sh-xs); transition: all var(--t-fast); }
 .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
 .icon-btn__dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--c-blue-400); box-shadow: 0 0 0 2px #fff; }
-.content { padding: 28px; display: flex; flex-direction: column; gap: 24px; max-width: 1360px; width: 100%; }
+.content { padding: 28px; display: flex; flex-direction: column; gap: var(--card-gap); max-width: 1360px; width: 100%; }
+.content > .grid, .content .stack.gap-6 { gap: var(--card-gap); }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .page-head__title { display: flex; flex-direction: column; gap: 4px; }
 .page-head__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .crumbs { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-subtle); }
 .crumbs a:hover { color: var(--text); }
 .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 16px; border-bottom: 1px solid var(--border); }
-.layout-aside { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+.layout-aside { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--card-gap); align-items: start; }
+/* Kartu sebaris sama tinggi, isinya mengisi ruang yang ada */
+.layout-aside--even { align-items: stretch; }
+.layout-aside--even > .card { display: flex; flex-direction: column; }
+.layout-aside--even > .card > .card__body { flex: 1; }
+.layout-aside--even .chart { min-height: 244px; height: 100%; }
+@media (min-width: 1200px) and (max-width: 1359px) { .layout-aside--even { grid-template-columns: minmax(0, 1fr) 300px; } .layout-aside--even .table :is(th, td) { padding-inline: 8px; } .layout-aside--even .table :is(th, td):first-child { padding-left: 24px; } }
 @media (max-width: 1199px) { .layout-aside { grid-template-columns: 1fr; } }
 .layout-aside--wide { grid-template-columns: minmax(0, 1fr) 440px; }
 @media (max-width: 1279px) { .layout-aside--wide { grid-template-columns: 1fr; } }

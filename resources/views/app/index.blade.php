@@ -28,7 +28,7 @@
         <x-stat label="Tagihan jatuh tempo" icon="clock" tone="warning" :note="rp_short($unpaidAmount).' belum dibayar'">{{ $overdueCount }}</x-stat>
         <x-stat label="Mitra aktif" icon="users" tone="success" :note="'+'.$newPartners.' mitra baru minggu ini'">{{ angka($activePartners) }}</x-stat>
     </div>
-    <div @class(['layout-aside' => auth()->user()->role->canSeeRevenue()])>
+    <div @class(['layout-aside layout-aside--even' => auth()->user()->role->canSeeRevenue()])>
         @owner
             @php($best = $weeks->firstWhere('active', true))
             <x-panel title="Omzet per minggu" sub="Pesanan dengan DP lunas, 8 minggu terakhir" data-owner-only>
@@ -41,7 +41,7 @@
                     @foreach ($weeks as $week)
                         <div @class(['chart__col', 'is-active' => $week['active']])>
                             <span @class(['num xs', 'strong' => $week['active']]) style="color:var(--text)">{{ $week['value'] }}</span>
-                            <div class="chart__bar" style="height:{{ $week['height'] }}px"></div>
+                            <div class="chart__bar" style="height:calc((100% - 51px) * {{ round($week['height'] / 181, 3) }})"></div>
                             <span>{{ $week['label'] }}</span>
                         </div>
                     @endforeach
@@ -62,7 +62,7 @@
             @endforeach
         </x-panel>
     </div>
-    <div class="layout-aside">
+    <div class="layout-aside layout-aside--even">
         <x-panel title="Pesanan terbaru" flush>
             <x-slot:action><a class="card-link" href="{{ route('app.orders.index') }}">Lihat semua<x-icon name="chevR" size="sm" /></a></x-slot>
             <div class="table-wrap">
