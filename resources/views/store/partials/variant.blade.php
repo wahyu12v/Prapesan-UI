@@ -1,0 +1,1 @@
+{{ $item->color }}{{ $item->color && count($item->product->sizes) > 1 ? ' · ' : '' }}@if (count($item->product->sizes) > 1){{ collect($item->sizes)->map(fn ($qty, $size) => mb_strlen($size) > 3 ? "{$size} × {$qty}" : "{$size}{$qty}")->implode(' ') }}@elseif (! $item->color){{ $item->product->variant_label }}@endif
