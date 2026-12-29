@@ -5,6 +5,7 @@ import { brandHtml, download, printPreview } from './files';
 import { formDialog, h } from './modal';
 import { get, set, update } from './store';
 
+// `unit` = harga level sebelum diskon jumlah; diskon >= 12 pcs hanya dihitung di recalc()
 type Line = { name: string; img: string; variant: string; qty: number; unit: number };
 type Cart = { qty: Record<string, number>; removed: string[]; added: Line[] };
 const cart = () => get<Cart>('cart', { qty: {}, removed: [], added: [] });
@@ -105,7 +106,7 @@ function bindProduct(signal: AbortSignal) {
     const size = $('main [data-chip-group] .chip.is-active')?.textContent?.trim() || 'M';
     const qty = parseInt(b.closest('.row')?.querySelector<HTMLInputElement>('input')?.value || '1', 10) || 1;
     if (qty < 1) { e.stopImmediatePropagation(); toast({ title: 'Isi jumlah dulu', tone: 'light' }); return; }
-    addLine({ name: 'Gamis Alesha', img: '/assets/img/produk/gamis-alesha.svg', variant: `Dusty Rose · ${size}${qty}`, qty, unit: qty >= 12 ? 210000 : 215000 });
+    addLine({ name: 'Gamis Alesha', img: '/assets/img/produk/gamis-alesha.webp', variant: `Dusty Rose · ${size}${qty}`, qty, unit: 215000 });
     b.dataset.toast = JSON.stringify({ title: 'Masuk keranjang', desc: `Gamis Alesha · ukuran ${size} · ${qty} pcs` });
   }, { capture: true, signal });
   // sheet varian: total ikut jumlah per ukuran
@@ -127,7 +128,7 @@ function bindProduct(signal: AbortSignal) {
       const { pcs, qs } = upd();
       if (!pcs) { e.preventDefault(); return; }
       const variant = 'Dusty Rose · ' + ['S', 'M', 'L', 'XL'].map((s, i) => (qs[i] ? `${s}${qs[i]}` : '')).filter(Boolean).join(' ');
-      addLine({ name: 'Gamis Alesha', img: '/assets/img/produk/gamis-alesha.svg', variant, qty: pcs, unit: pcs >= 12 ? 210000 : 215000 });
+      addLine({ name: 'Gamis Alesha', img: '/assets/img/produk/gamis-alesha.webp', variant, qty: pcs, unit: 215000 });
     }, { signal });
   }
 }
@@ -184,7 +185,7 @@ register({
     const desc = $('.xs', a)?.textContent?.trim() || '';
     const amount = $('.price', a)?.textContent?.trim() || '';
     printPreview(`Kuitansi ${inv}`, `<div class="row">${brandHtml()}<div style="text-align:right"><h2>KUITANSI</h2><div class="muted">${inv}</div></div></div>
-      <div style="margin:28px 0;padding:18px;border:1px solid #E7E1D4;border-radius:12px"><div class="row"><span class="muted">Diterima dari</span><b>Nisa Collection</b></div><div class="row"><span class="muted">Untuk</span><b>${desc}</b></div><div class="row"><span class="muted">Metode</span><b>Virtual Account BCA</b></div><div class="row" style="margin-top:12px"><span class="muted">Jumlah</span><span class="total">${amount}</span></div></div>
+      <div style="margin:28px 0;padding:18px;border:1px solid #E3E9F2;border-radius:12px"><div class="row"><span class="muted">Diterima dari</span><b>Nisa Collection</b></div><div class="row"><span class="muted">Untuk</span><b>${desc}</b></div><div class="row"><span class="muted">Metode</span><b>Virtual Account BCA</b></div><div class="row" style="margin-top:12px"><span class="muted">Jumlah</span><span class="total">${amount}</span></div></div>
       <div class="row"><span class="pill">LUNAS</span><span class="muted">Pekanbaru, 8 Mar 2027 · dicatat otomatis oleh Prapesan</span></div>`);
   },
   'download-qr': (el) => {

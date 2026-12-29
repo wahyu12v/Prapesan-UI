@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from '@/components/Logo';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Styleguide' };
@@ -8,21 +9,7 @@ export default function Page() {
     <>
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link className="logo" href="/" aria-label="Prapesan, ke beranda">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <rect width="32" height="32" rx="9" fill="#14213D" />
-              <path
-                d="M11 25V9h6.2a5 5 0 0 1 0 10H11"
-                fill="none"
-                stroke="#F7F3EA"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="22.5" cy="23.5" r="3.4" fill="#F2B705" />
-            </svg>
-            <span>prapesan</span>
-          </Link>
+          <Logo />
           <nav className="site-nav" aria-label="Dokumentasi">
             <Link href="/styleguide">Styleguide</Link>
             <Link href="/sitemap">Semua halaman</Link>
@@ -85,99 +72,99 @@ export default function Page() {
           </div>
           <div className="grid grid-4 keep-2" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(160px,1fr))' }}>
             <div className="swatch-tile">
-              <div style={{ background: '#14213D' }} />
+              <div style={{ background: '#24384D' }} />
               <div>
-                <b>#14213D</b>
+                <b>#24384D</b>
                 <br />
-                <code className="code-tag">--c-navy</code>
+                <code className="code-tag">--c-ink</code>
                 <br />
-                <span className="subtle">Primary · teks utama, tombol</span>
+                <span className="subtle">Tinta · judul dan teks utama</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#1A294A' }} />
+              <div style={{ background: '#31475E' }} />
               <div>
-                <b>#1A294A</b>
+                <b>#31475E</b>
                 <br />
-                <code className="code-tag">--c-navy-2</code>
+                <code className="code-tag">--c-ink-2</code>
                 <br />
-                <span className="subtle">Hover primary</span>
+                <span className="subtle">Tinta sekunder</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#0F1A31' }} />
+              <div style={{ background: '#182838' }} />
               <div>
-                <b>#0F1A31</b>
+                <b>#182838</b>
                 <br />
-                <code className="code-tag">--c-navy-3</code>
+                <code className="code-tag">--c-ink-3</code>
                 <br />
                 <span className="subtle">Gradasi gelap</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#F7F3EA' }} />
+              <div style={{ background: '#F3F5F9' }} />
               <div>
-                <b>#F7F3EA</b>
+                <b>#F3F5F9</b>
                 <br />
-                <code className="code-tag">--c-cream</code>
+                <code className="code-tag">--c-mist</code>
                 <br />
                 <span className="subtle">Latar halaman</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#FDFBF6' }} />
+              <div style={{ background: '#F8FAFD' }} />
               <div>
-                <b>#FDFBF6</b>
+                <b>#F8FAFD</b>
                 <br />
-                <code className="code-tag">--c-offwhite</code>
+                <code className="code-tag">--c-snow</code>
                 <br />
                 <span className="subtle">Permukaan alternatif</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#FDE68A' }} />
+              <div style={{ background: '#CFE0FF' }} />
               <div>
-                <b>#FDE68A</b>
+                <b>#CFE0FF</b>
                 <br />
-                <code className="code-tag">--c-yellow</code>
+                <code className="code-tag">--c-blue-200</code>
                 <br />
                 <span className="subtle">Aksen · sorotan</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#FEF6D8' }} />
+              <div style={{ background: '#EAF1FF' }} />
               <div>
-                <b>#FEF6D8</b>
+                <b>#EAF1FF</b>
                 <br />
-                <code className="code-tag">--c-yellow-soft</code>
+                <code className="code-tag">--c-blue-50</code>
                 <br />
                 <span className="subtle">Latar sorotan</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#F2B705' }} />
+              <div style={{ background: '#4C8DFF' }} />
               <div>
-                <b>#F2B705</b>
+                <b>#4C8DFF</b>
                 <br />
-                <code className="code-tag">--c-gold</code>
+                <code className="code-tag">--c-blue-400</code>
                 <br />
                 <span className="subtle">Aksen kuat · progres</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#A16207' }} />
+              <div style={{ background: '#1F5EFF' }} />
               <div>
-                <b>#A16207</b>
+                <b>#1F5EFF</b>
                 <br />
-                <code className="code-tag">--c-amber</code>
+                <code className="code-tag">--c-blue-600</code>
                 <br />
-                <span className="subtle">Teks di atas kuning</span>
+                <span className="subtle">Primary · tombol, tautan, aktif</span>
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#1F7A4D' }} />
+              <div style={{ background: '#157A47' }} />
               <div>
-                <b>#1F7A4D</b>
+                <b>#157A47</b>
                 <br />
                 <code className="code-tag">--success</code>
                 <br />
@@ -205,9 +192,9 @@ export default function Page() {
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#1D4ED8' }} />
+              <div style={{ background: '#1D55D6' }} />
               <div>
-                <b>#1D4ED8</b>
+                <b>#1D55D6</b>
                 <br />
                 <code className="code-tag">--info</code>
                 <br />
@@ -215,9 +202,9 @@ export default function Page() {
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#E7E0D2' }} />
+              <div style={{ background: '#E3E9F2' }} />
               <div>
-                <b>#E7E0D2</b>
+                <b>#E3E9F2</b>
                 <br />
                 <code className="code-tag">--border</code>
                 <br />
@@ -225,9 +212,9 @@ export default function Page() {
               </div>
             </div>
             <div className="swatch-tile">
-              <div style={{ background: '#5B6475' }} />
+              <div style={{ background: '#566779' }} />
               <div>
-                <b>#5B6475</b>
+                <b>#566779</b>
                 <br />
                 <code className="code-tag">--text-muted</code>
                 <br />
@@ -239,7 +226,7 @@ export default function Page() {
         <section className="doc-section" id="tipografi">
           <div>
             <h2 className="h2">Tipografi</h2>
-            <p className="small muted mt-1">Judul: Outfit. Teks: Plus Jakarta Sans. Angka memakai tabular-nums.</p>
+            <p className="small muted mt-1">Judul dan teks: Geist. Angka memakai tabular-nums.</p>
           </div>
           <div className="stack gap-4">
             <span className="display">Display · Jualan PO jadi rapi</span>
@@ -661,7 +648,7 @@ export default function Page() {
             <Link className="product-card" href="/toko/produk">
               <div className="product-card__img">
                 <img
-                  src="/assets/img/produk/gamis-alesha.svg"
+                  src="/assets/img/produk/gamis-alesha.webp"
                   alt="Gamis Alesha"
                   loading="lazy"
                   width="400"

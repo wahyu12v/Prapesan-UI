@@ -8,36 +8,22 @@ export default function Page() {
   return (
     <StoreShell active="Katalog">
       {' '}
-      <div className="card card--dark on-dark po-banner wrap" style={{ padding: '20px 24px' }}>
-        <span className="icon-box icon-box--accent icon-box--lg">
-          <svg
-            className="ic"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect width="18" height="18" x="3" y="4" rx="2" />
-            <path d="M16 2v4M8 2v4M3 10h18" />
-          </svg>
-        </span>
+      <div className="card card--dark on-dark po-banner wrap" style={{ padding: '28px 32px' }}>
+        <img className="po-banner__art" src="/assets/img/3d/calendar.webp" alt="" width="600" height="600" />
         <div className="grow" style={{ minWidth: '200px' }}>
           <div className="row gap-2">
             <span className="badge badge--gold">PO dibuka</span>
-            <span className="xs" style={{ color: '#B8BFCC' }}>
+            <span className="xs" style={{ color: '#D6E4FF' }}>
               Ready estimasi 5 April
             </span>
           </div>
           <h1 className="h2 mt-2">PO Lebaran · Batch 2</h1>
-          <p className="small" style={{ color: '#C9CFDA' }}>
+          <p className="small" style={{ color: '#DCE8FF' }}>
             DP 50% saat checkout, pelunasan H-3 sebelum ready.
           </p>
         </div>
         <div className="stack gap-1" style={{ alignItems: 'flex-start' }}>
-          <span className="xs" style={{ color: '#B8BFCC' }}>
+          <span className="xs" style={{ color: '#D6E4FF' }}>
             PO tutup dalam
           </span>
           <div className="countdown" data-countdown="327600" role="timer" aria-label="Sisa waktu PO">
@@ -88,7 +74,7 @@ export default function Page() {
           <Link className="product-card" href="/toko/produk">
             <div className="product-card__img">
               <img
-                src="/assets/img/produk/gamis-alesha.svg"
+                src="/assets/img/produk/gamis-alesha.webp"
                 alt="Gamis Alesha"
                 loading="lazy"
                 width="400"
@@ -120,7 +106,7 @@ export default function Page() {
           <Link className="product-card" href="/toko/produk">
             <div className="product-card__img">
               <img
-                src="/assets/img/produk/khimar-nadia.svg"
+                src="/assets/img/produk/khimar-nadia.webp"
                 alt="Khimar Syar'i Nadia"
                 loading="lazy"
                 width="400"
@@ -145,7 +131,7 @@ export default function Page() {
         <div data-filter-item="set zahwa">
           <Link className="product-card" href="/toko/produk">
             <div className="product-card__img">
-              <img src="/assets/img/produk/set-zahwa.svg" alt="Set Zahwa" loading="lazy" width="400" height="400" />
+              <img src="/assets/img/produk/set-zahwa.webp" alt="Set Zahwa" loading="lazy" width="400" height="400" />
               <span className="badge badge--gold">PO</span>
             </div>
             <div className="product-card__body">
@@ -166,7 +152,7 @@ export default function Page() {
           <Link className="product-card" href="/toko/produk">
             <div className="product-card__img">
               <img
-                src="/assets/img/produk/pashmina-voal.svg"
+                src="/assets/img/produk/pashmina-voal.webp"
                 alt="Pashmina Voal"
                 loading="lazy"
                 width="400"
@@ -192,7 +178,7 @@ export default function Page() {
           <Link className="product-card" href="/toko/produk">
             <div className="product-card__img">
               <img
-                src="/assets/img/produk/hampers-nastar.svg"
+                src="/assets/img/produk/hampers-nastar.webp"
                 alt="Hampers Nastar Premium"
                 loading="lazy"
                 width="400"
@@ -218,7 +204,7 @@ export default function Page() {
           <Link className="product-card" href="/toko/produk">
             <div className="product-card__img">
               <img
-                src="/assets/img/produk/serum-glow.svg"
+                src="/assets/img/produk/serum-glow.webp"
                 alt="Serum Glow 20 ml"
                 loading="lazy"
                 width="400"

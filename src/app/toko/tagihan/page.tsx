@@ -10,13 +10,13 @@ export default function Page() {
       <h1 className="h1">Tagihan</h1>{' '}
       <div className="card card--dark on-dark row wrap between gap-4" style={{ padding: '22px 24px' }}>
         <div>
-          <div className="xs" style={{ color: '#B8BFCC' }}>
+          <div className="xs" style={{ color: '#D6E4FF' }}>
             Total belum dibayar
           </div>
           <div className="h1 num" style={{ color: 'var(--accent)' }}>
             Rp 2.615.000
           </div>
-          <div className="xs" style={{ color: '#B8BFCC' }}>
+          <div className="xs" style={{ color: '#D6E4FF' }}>
             2 tagihan · terdekat jatuh tempo hari ini
           </div>
         </div>
@@ -108,7 +108,7 @@ export default function Page() {
           </div>
           <div className="row gap-3">
             <span className="badge badge--success">Lunas</span>
-            <span className="price">Rp 1.970.000</span>
+            <span className="price">Rp 1.945.000</span>
             <button data-act="print-receipt" className="btn btn--ghost btn--sm" type="button">
               <svg
                 className="ic ic-sm"

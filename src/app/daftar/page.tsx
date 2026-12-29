@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from '@/components/Logo';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Daftar' };
@@ -8,21 +9,7 @@ export default function Page() {
     <>
       <main className="auth">
         <div className="auth__form">
-          <Link className="logo" href="/" aria-label="Prapesan, ke beranda">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <rect width="32" height="32" rx="9" fill="#14213D" />
-              <path
-                d="M11 25V9h6.2a5 5 0 0 1 0 10H11"
-                fill="none"
-                stroke="#F7F3EA"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="22.5" cy="23.5" r="3.4" fill="#F2B705" />
-            </svg>
-            <span>prapesan</span>
-          </Link>
+          <Logo />
           <div className="auth__inner">
             <div className="stack gap-2">
               <h1 className="h1">Daftarkan usahamu</h1>
@@ -157,36 +144,36 @@ export default function Page() {
           </div>
           <p className="xs subtle">© 2027 Prapesan · Dibangun oleh selesaiin.web.id</p>
         </div>
-        <aside className="auth__aside card--dark" aria-hidden="true">
-          <img src="/assets/img/produk/gamis-alesha.svg" alt="" loading="lazy" width="400" height="400" />
-          <blockquote className="h3" style={{ maxWidth: '440px', color: '#fff' }}>
+        <aside className="auth__aside" aria-hidden="true">
+          <img src="/assets/img/3d/auth.webp" alt="" width="900" height="1140" />
+          <blockquote className="h3" style={{ maxWidth: '440px' }}>
             “Rekap PO Lebaran yang dulu tiga hari, sekarang selesai saat PO tutup.”
           </blockquote>
-          <span className="small" style={{ color: '#B8BFCC' }}>
+          <span className="small muted">
             Rina A. · Owner Nurra Label (ilustrasi)
           </span>
           <div className="row gap-8 mt-4">
             <div>
-              <div className="h3" style={{ color: 'var(--accent)' }}>
+              <div className="h3" style={{ color: 'var(--primary)' }}>
                 15 mnt
               </div>
-              <div className="xs" style={{ color: '#B8BFCC' }}>
+              <div className="xs muted">
                 setup awal
               </div>
             </div>
             <div>
-              <div className="h3" style={{ color: 'var(--accent)' }}>
+              <div className="h3" style={{ color: 'var(--primary)' }}>
                 0
               </div>
-              <div className="xs" style={{ color: '#B8BFCC' }}>
+              <div className="xs muted">
                 spreadsheet
               </div>
             </div>
             <div>
-              <div className="h3" style={{ color: 'var(--accent)' }}>
+              <div className="h3" style={{ color: 'var(--primary)' }}>
                 14 hari
               </div>
-              <div className="xs" style={{ color: '#B8BFCC' }}>
+              <div className="xs muted">
                 uji coba gratis
               </div>
             </div>

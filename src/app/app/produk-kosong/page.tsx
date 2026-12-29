@@ -199,47 +199,7 @@ export default function Page() {
     >
       <section className="card card--flat">
         <div className="empty" style={{ padding: '72px 24px' }}>
-          <div className="row" style={{ gap: '0' }}>
-            <span
-              style={{
-                transform: 'rotate(-8deg) translateY(6px)',
-                margin: '0 -10px',
-                border: '4px solid #fff',
-                borderRadius: '18px',
-                boxShadow: 'var(--sh-md)',
-                overflow: 'hidden',
-                width: '110px',
-              }}
-            >
-              <img src="/assets/img/produk/hampers-nastar.svg" alt="" loading="lazy" width="400" height="400" />
-            </span>
-            <span
-              style={{
-                transform: 'rotate(0deg) translateY(-8px)',
-                margin: '0 -10px',
-                border: '4px solid #fff',
-                borderRadius: '18px',
-                boxShadow: 'var(--sh-md)',
-                overflow: 'hidden',
-                width: '110px',
-              }}
-            >
-              <img src="/assets/img/produk/gamis-alesha.svg" alt="" loading="lazy" width="400" height="400" />
-            </span>
-            <span
-              style={{
-                transform: 'rotate(8deg) translateY(6px)',
-                margin: '0 -10px',
-                border: '4px solid #fff',
-                borderRadius: '18px',
-                boxShadow: 'var(--sh-md)',
-                overflow: 'hidden',
-                width: '110px',
-              }}
-            >
-              <img src="/assets/img/produk/serum-glow.svg" alt="" loading="lazy" width="400" height="400" />
-            </span>
-          </div>
+          <img src="/assets/img/3d/empty.webp" alt="" width="600" height="600" style={{ width: 240 }} />
           <h2 className="h2">Tambahkan produk pertamamu</h2>
           <p>
             Produk dengan varian (ukuran, warna, rasa) dan harga per level. Punya daftar di Excel? Import sekaligus.

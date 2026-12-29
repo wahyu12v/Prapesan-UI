@@ -36,7 +36,7 @@ function renderLevels() {
       const row = prevTpl!.cloneNode(true) as HTMLElement;
       row.children[0].textContent = l.cut ? l.name : 'Eceran';
       row.children[1].textContent = rp(239000 - l.cut);
-      row.style.cssText = l.name === 'Reseller' ? 'padding:12px 14px;background:var(--c-yellow-soft);border-color:#F5D565' : 'padding:12px 14px';
+      row.style.cssText = l.name === 'Reseller' ? 'padding:12px 14px;background:var(--c-blue-50);border-color:#B7D0FF' : 'padding:12px 14px';
       body.insertBefore(row, alert);
     });
   }

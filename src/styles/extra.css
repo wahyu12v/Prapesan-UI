@@ -13,7 +13,7 @@
 .btn.is-loading { pointer-events: none; opacity: .75; }
 
 /* Baris/kartu yang baru berubah disorot sebentar */
-@keyframes demo-flash { from { background-color: var(--c-yellow-soft); box-shadow: inset 3px 0 0 var(--c-gold); } }
+@keyframes demo-flash { from { background-color: var(--c-blue-200); } }
 .is-flash, .is-flash > td { animation: demo-flash 1.6s var(--ease-out); }
 
 /* Hapus: memudar dan menyempit sebelum dilepas */
@@ -28,6 +28,18 @@
 .demo-empty { padding: 32px 16px; text-align: center; grid-column: 1 / -1; }
 .demo-empty-row td { padding: 40px 16px !important; }
 .btn.is-active { border-color: var(--primary); box-shadow: var(--ring); }
+
+/* Peran demo Admin: sembunyikan omzet, laporan, dan langganan */
+html[data-role="admin"] .app :is([data-owner-only], .nav-item[href="/app/laporan"], .nav-item[href="/app/langganan"]) { display: none !important; }
+@media (min-width: 1024px) { html[data-role="admin"] .app .grid-4:has(> [data-owner-only]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+html[data-role="admin"] .app .layout-aside:has(> [data-owner-only]) { grid-template-columns: minmax(0, 1fr); }
+
+/* Masuk cepat dengan data demo */
+.demo-login { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.demo-login a { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-sm); transition: border-color var(--t-fast), box-shadow var(--t-base), translate var(--t-base) var(--ease-out); }
+.demo-login a:hover { border-color: var(--c-blue-400); box-shadow: var(--sh-md); translate: 0 -1px; }
+@media (max-width: 379px) { .demo-login { grid-template-columns: 1fr; } }
 
 /* Pratinjau cetak */
 .print-frame { width: 100%; height: min(62vh, 640px); border: 1px solid var(--border); border-radius: var(--r-md); background: #fff; }

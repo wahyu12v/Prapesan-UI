@@ -1,6 +1,6 @@
 // Penyimpanan data demo di localStorage: perubahan (pesanan baru, level, keranjang, dst.) tetap ada
 // saat pindah halaman atau memuat ulang. Reset lewat Pengaturan → "Reset data demo".
-const KEY = 'prapesan-demo-v1';
+const KEY = 'prapesan-demo-v2';
 type Db = Record<string, unknown>;
 
 function read(): Db {

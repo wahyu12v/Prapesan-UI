@@ -151,7 +151,7 @@ export default function Page() {
                   <img
                     className="thumb"
                     style={{ width: '32px', height: '32px' }}
-                    src="/assets/img/produk/gamis-alesha.svg"
+                    src="/assets/img/produk/gamis-alesha.webp"
                     alt="Gamis Alesha"
                     loading="lazy"
                     width="400"
@@ -171,7 +171,7 @@ export default function Page() {
                   <img
                     className="thumb"
                     style={{ width: '32px', height: '32px' }}
-                    src="/assets/img/produk/khimar-nadia.svg"
+                    src="/assets/img/produk/khimar-nadia.webp"
                     alt="Khimar Syar'i Nadia"
                     loading="lazy"
                     width="400"
@@ -191,7 +191,7 @@ export default function Page() {
                   <img
                     className="thumb"
                     style={{ width: '32px', height: '32px' }}
-                    src="/assets/img/produk/set-zahwa.svg"
+                    src="/assets/img/produk/set-zahwa.webp"
                     alt="Set Zahwa"
                     loading="lazy"
                     width="400"
@@ -211,7 +211,7 @@ export default function Page() {
                   <img
                     className="thumb"
                     style={{ width: '32px', height: '32px' }}
-                    src="/assets/img/produk/pashmina-voal.svg"
+                    src="/assets/img/produk/pashmina-voal.webp"
                     alt="Pashmina Voal"
                     loading="lazy"
                     width="400"
@@ -231,7 +231,7 @@ export default function Page() {
                   <img
                     className="thumb"
                     style={{ width: '32px', height: '32px' }}
-                    src="/assets/img/produk/hampers-nastar.svg"
+                    src="/assets/img/produk/hampers-nastar.webp"
                     alt="Hampers Nastar Premium"
                     loading="lazy"
                     width="400"

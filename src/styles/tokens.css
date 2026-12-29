@@ -1,67 +1,66 @@
 /* =========================================================
    Prapesan · Design tokens
-   Palet: selesaiin.web.id (navy · krem · kuning · emas)
-   Gaya: Soft UI bersih milik Prapesan
-   Pakai variabel ini di mana pun (CSS biasa, Tailwind theme,
-   CSS Modules Next.js, atau Vite di Laravel).
+   Tema "kaca & biru": dasar abu kebiruan, tinta slate, aksi biru royal,
+   permukaan putih dengan bayangan lembut, objek 3D kaca sebagai ilustrasi.
    ========================================================= */
 :root {
   /* Warna merek */
-  --c-navy: #14213D;
-  --c-navy-2: #1A294A;
-  --c-navy-3: #0F1A31;
-  --c-cream: #F7F3EA;
-  --c-offwhite: #FDFBF6;
-  --c-yellow: #FDE68A;
-  --c-yellow-soft: #FEF6D8;
-  --c-gold: #F2B705;
-  --c-amber: #A16207;
+  --c-ink: #24384D;
+  --c-ink-2: #31475E;
+  --c-ink-3: #182838;
+  --c-mist: #F3F5F9;
+  --c-snow: #F8FAFD;
+  --c-blue-200: #CFE0FF;
+  --c-blue-50: #EAF1FF;
+  --c-blue-400: #4C8DFF;
+  --c-blue-600: #1F5EFF;
+  --c-blue-800: #1746B8;
 
   /* Semantik */
-  --primary: var(--c-navy);
-  --primary-hover: var(--c-navy-2);
-  --primary-press: var(--c-navy-3);
-  --primary-soft: #E4E8F0;
+  --primary: var(--c-blue-600);
+  --primary-hover: #1750E6;
+  --primary-press: #1244C7;
+  --primary-soft: #E6EEFF;
   --on-primary: #FFFFFF;
-  --accent: var(--c-yellow);
-  --accent-strong: var(--c-gold);
-  --on-accent: var(--c-navy);
+  --accent: var(--c-blue-200);
+  --accent-strong: var(--c-blue-400);
+  --on-accent: var(--c-blue-800);
 
-  --bg: var(--c-cream);
+  --bg: var(--c-mist);
   --surface: #FFFFFF;
-  --surface-2: var(--c-offwhite);
-  --muted: #F1ECE2;
-  --border: #E7E0D2;
-  --border-strong: #D6CDBA;
+  --surface-2: var(--c-snow);
+  --muted: #EAEEF5;
+  --border: #E3E9F2;
+  --border-strong: #CBD5E3;
 
-  --text: var(--c-navy);
-  --text-muted: #5B6475;
-  --text-subtle: #7A8191;
+  --text: var(--c-ink);
+  --text-muted: #566779;
+  --text-subtle: #5B6B80;
 
-  --success: #1F7A4D; --success-soft: #D7F2E3;
+  --success: #157A47; --success-soft: #DDF4E7;
   --warning: #B45309; --warning-soft: #FEF3C7;
   --danger:  #B42318; --danger-soft:  #FDE2E0;
-  --info:    #1D4ED8; --info-soft:    #DCEAFE;
+  --info:    #1D55D6; --info-soft:    #E2ECFF;
 
   /* Tipografi */
-  --font-display: var(--font-outfit), "Outfit", var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-geist), "Geist", system-ui, sans-serif;
+  --font-body: var(--font-geist), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   /* Radius */
-  --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-full: 999px;
+  --r-xs: 6px; --r-sm: 8px; --r-md: 10px; --r-lg: 16px; --r-xl: 22px; --r-full: 999px;
 
   /* Bayangan */
-  --sh-xs: 0 1px 2px rgba(20,33,61,.06);
-  --sh-sm: 0 1px 2px rgba(20,33,61,.05), 0 2px 6px rgba(20,33,61,.05);
-  --sh-md: 0 1px 2px rgba(20,33,61,.05), 0 12px 32px -8px rgba(20,33,61,.16);
-  --sh-lg: 0 30px 60px -12px rgba(20,33,61,.35);
-  --ring: 0 0 0 4px rgba(20,33,61,.12);
+  --sh-xs: 0 1px 2px rgba(38,66,120,.07);
+  --sh-sm: 0 1px 2px rgba(38,66,120,.05), 0 10px 28px -16px rgba(38,66,120,.22);
+  --sh-md: 0 2px 4px rgba(38,66,120,.04), 0 24px 48px -20px rgba(38,66,120,.3);
+  --sh-lg: 0 40px 80px -24px rgba(30,54,104,.42);
+  --ring: 0 0 0 4px rgba(31,94,255,.16);
 
   /* Jarak & ukuran */
-  --sidebar-w: 248px;
+  --sidebar-w: 280px;
   --topbar-h: 64px;
-  --container: 1200px;
+  --container: 1240px;
 
   /* Gerak */
   --t-fast: 120ms; --t-base: 200ms; --t-slow: 320ms;

@@ -8,7 +8,7 @@ export default function Page() {
     <StoreShell active="Akun" back="/toko/akun" heading={<>Notifikasi</>} narrow>
       <section className="card">
         <div className="stack">
-          <a className="row start gap-3" href="/toko/tagihan" style={{ padding: '16px 18px', background: 'var(--c-yellow-soft)' }}>
+          <a className="row start gap-3" href="/toko/tagihan" style={{ padding: '16px 18px', background: 'var(--c-blue-50)' }}>
             <span className="icon-box icon-box--success icon-box--sm icon-box--round">
               <svg
                 className="ic ic-sm"
@@ -29,13 +29,13 @@ export default function Page() {
                 <span className="small semibold">DP diterima</span>
                 <span className="xs subtle">2 mnt</span>
               </div>
-              <p className="xs muted">Pembayaran Rp 1.970.000 untuk PO-2B-0254 berhasil.</p>
+              <p className="xs muted">Pembayaran Rp 1.945.000 untuk PO-2B-0254 berhasil.</p>
             </div>
           </a>
           <a
             className="row start gap-3"
             href="/toko/bayar"
-            style={{ padding: '16px 18px', borderTop: '1px solid var(--border)', background: 'var(--c-yellow-soft)' }}
+            style={{ padding: '16px 18px', borderTop: '1px solid var(--border)', background: 'var(--c-blue-50)' }}
           >
             <span className="icon-box icon-box--warning icon-box--sm icon-box--round">
               <svg

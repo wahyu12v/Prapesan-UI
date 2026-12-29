@@ -341,7 +341,7 @@ export default function Page() {
                     <td className="num">9</td>
                     <td className="num strong">58</td>
                   </tr>
-                  <tr style={{ background: 'var(--c-yellow-soft)' }}>
+                  <tr style={{ background: 'var(--c-blue-50)' }}>
                     <td className="strong">Total</td>
                     <td className="num strong">83</td>
                     <td className="num strong">187</td>

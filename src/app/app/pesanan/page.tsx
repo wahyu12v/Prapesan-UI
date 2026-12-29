@@ -118,7 +118,7 @@ export default function Page() {
         <div
           className="row gap-3 wrap"
           id="bulk"
-          style={{ padding: '10px 16px', background: 'var(--c-yellow-soft)', borderBottom: '1px solid var(--border)' }}
+          style={{ padding: '10px 16px', background: 'var(--c-blue-50)', borderBottom: '1px solid var(--border)' }}
           hidden
         >
           <span className="small semibold">

@@ -18,7 +18,7 @@ export default function Page() {
         <div className="card__body stack gap-3" style={{ alignItems: 'center', textAlign: 'center', padding: '28px' }}>
           <span className="small muted">Total DP 50%</span>
           <span className="display num" style={{ fontSize: '40px' }}>
-            Rp 1.915.000
+            Rp 1.945.000
           </span>
           <button className="small semibold row gap-1" data-copy="1915000">
             <svg
@@ -126,7 +126,7 @@ export default function Page() {
           </div>{' '}
           <div className="stack gap-4" id="pay-p1" role="tabpanel" hidden style={{ alignItems: 'center' }}>
             <svg className="qr" viewBox="0 0 29 29" role="img" aria-label="Kode QRIS pembayaran">
-              <g fill="#14213D">
+              <g fill="#24384D">
                 <rect x="9" y="0" width="1" height="1" />
                 <rect x="15" y="0" width="1" height="1" />
                 <rect x="16" y="0" width="1" height="1" />
@@ -403,14 +403,14 @@ export default function Page() {
                 <rect x="22" y="28" width="1" height="1" />
                 <rect x="23" y="28" width="1" height="1" />
                 <rect x="25" y="28" width="1" height="1" />
-                <rect x="0.5" y="0.5" width="6" height="6" fill="none" stroke="#14213D" />
+                <rect x="0.5" y="0.5" width="6" height="6" fill="none" stroke="#24384D" />
                 <rect x="2" y="2" width="3" height="3" />
-                <rect x="22.5" y="0.5" width="6" height="6" fill="none" stroke="#14213D" />
+                <rect x="22.5" y="0.5" width="6" height="6" fill="none" stroke="#24384D" />
                 <rect x="24" y="2" width="3" height="3" />
-                <rect x="0.5" y="22.5" width="6" height="6" fill="none" stroke="#14213D" />
+                <rect x="0.5" y="22.5" width="6" height="6" fill="none" stroke="#24384D" />
                 <rect x="2" y="24" width="3" height="3" />
               </g>
-              <rect x="12" y="12" width="5" height="5" rx="1" fill="#FDE68A" stroke="#14213D" strokeWidth=".4" />
+              <rect x="12" y="12" width="5" height="5" rx="1" fill="#CFE0FF" stroke="#24384D" strokeWidth=".4" />
             </svg>
             <span className="small muted t-center">Scan dengan aplikasi e-wallet atau m-banking apa pun.</span>
             <button data-act="download-qr" className="btn btn--secondary btn--sm" type="button">

@@ -25,13 +25,10 @@ html.lenis, html.lenis body { height: auto; scroll-behavior: auto; }
 /* Judul dipecah per baris: masker tidak memotong huruf berekor (g, y, p) */
 .split-line, .split-word { padding-bottom: .08em; margin-bottom: -.08em; }
 
-/* Stabilo kuning disapukan dari kiri ke kanan */
-html.mo .hero .mark { background: linear-gradient(var(--c-yellow), var(--c-yellow)) no-repeat left center / 100% 100%; }
-
 /* Header situs: progres baca + muncul/sembunyi mengikuti arah scroll */
 .site-header { transition: box-shadow var(--t-base) var(--ease-out), background var(--t-base); will-change: transform; }
-.site-header.is-scrolled { box-shadow: 0 8px 24px -16px rgba(20,33,61,.35); background: rgba(247,243,234,.94); }
-.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--c-gold); transform-origin: left center; transform: scaleX(0); pointer-events: none; }
+.site-header.is-scrolled { box-shadow: 0 8px 24px -16px rgba(38,66,120,.35); background: rgba(247,249,252,.9); }
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--primary); transform-origin: left center; transform: scaleX(0); pointer-events: none; }
 
 /* Deretan logo berjalan tanpa ujung */
 .logos.is-marquee { display: flex; flex-wrap: nowrap; gap: 0; overflow: hidden; justify-content: flex-start;
@@ -39,20 +36,20 @@ html.mo .hero .mark { background: linear-gradient(var(--c-yellow), var(--c-yello
 .logos__track { display: flex; flex: none; align-items: center; gap: 56px; padding-right: 56px; }
 .logos__track > * { flex: none; white-space: nowrap; }
 
-/* Kartu gelap: sorotan emas mengikuti kursor */
+/* Kartu gelap: sorotan terang mengikuti kursor */
 .has-spotlight { position: relative; isolation: isolate; }
 .has-spotlight::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 400ms var(--ease-out);
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(242,183,5,.16), transparent 60%); }
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.2), transparent 60%); }
 .has-spotlight:hover::before { opacity: 1; }
 
 /* Sidebar dashboard: satu "pill" latar yang meluncur ke menu aktif */
 .has-pill { position: relative; }
 .has-pill > .nav-item { position: relative; z-index: 1; }
 .has-pill > .nav-item[aria-current="page"] { background: transparent; }
-.nav-pill { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 10px; background: var(--primary); box-shadow: 0 6px 16px -8px rgba(20,33,61,.55); pointer-events: none; z-index: 0; visibility: hidden; }
+.nav-pill { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 10px; background: var(--primary); box-shadow: 0 6px 16px -8px rgba(31,94,255,.8); pointer-events: none; z-index: 0; visibility: hidden; }
 
 /* Gambar produk yang terbang ke keranjang */
-.fly-ghost { position: fixed; z-index: 200; object-fit: cover; border-radius: 16px; pointer-events: none; box-shadow: 0 18px 40px -12px rgba(20,33,61,.45); background: var(--surface, #fff); }
+.fly-ghost { position: fixed; z-index: 200; object-fit: cover; border-radius: 16px; pointer-events: none; box-shadow: 0 18px 40px -12px rgba(38,66,120,.45); background: var(--surface, #fff); }
 
 /* Bar grafik & progres dianimasikan lewat transform */
 .chart__bar, .progress__bar { will-change: transform; }

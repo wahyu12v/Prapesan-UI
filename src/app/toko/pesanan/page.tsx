@@ -25,7 +25,7 @@ export default function Page() {
             <div className="row gap-3">
               <img
                 className="thumb"
-                src="/assets/img/produk/gamis-alesha.svg"
+                src="/assets/img/produk/gamis-alesha.webp"
                 alt=""
                 loading="lazy"
                 width="400"
@@ -38,7 +38,7 @@ export default function Page() {
             </div>
             <div className="row gap-3">
               <span className="badge badge--success">DP lunas</span>
-              <span className="price">Rp 3.940.000</span>
+              <span className="price">Rp 3.890.000</span>
             </div>
           </div>
           <div className="track" aria-label="Progres pesanan">
@@ -65,7 +65,7 @@ export default function Page() {
             <div className="row gap-3">
               <img
                 className="thumb"
-                src="/assets/img/produk/khimar-nadia.svg"
+                src="/assets/img/produk/khimar-nadia.webp"
                 alt=""
                 loading="lazy"
                 width="400"
@@ -124,7 +124,7 @@ export default function Page() {
             <div className="row gap-3">
               <img
                 className="thumb"
-                src="/assets/img/produk/set-zahwa.svg"
+                src="/assets/img/produk/set-zahwa.webp"
                 alt=""
                 loading="lazy"
                 width="400"
@@ -184,7 +184,7 @@ export default function Page() {
             <div className="row gap-3">
               <img
                 className="thumb"
-                src="/assets/img/produk/khimar-aisyah.svg"
+                src="/assets/img/produk/khimar-aisyah.webp"
                 alt=""
                 loading="lazy"
                 width="400"

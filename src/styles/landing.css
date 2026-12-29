@@ -1,0 +1,119 @@
+/* Prapesan · halaman depan + adegan 3D yang dipakai ulang (awalan .lp-) */
+
+/* Kartu kaca yang melayang di atas render 3D */
+.glass { padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.95); backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 24px 44px -20px rgba(30,64,140,.42); }
+
+/* Kisi titik halus sebagai lantai adegan */
+.lp-dash, .lp-steps, .lp-portal { position: relative; isolation: isolate; }
+.lp-dash::before, .lp-portal::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(#C3D1E6 1.1px, transparent 1.3px) 0 0 / 22px 22px; -webkit-mask-image: radial-gradient(55% 55% at 50% 58%, #000, transparent); mask-image: radial-gradient(55% 55% at 50% 58%, #000, transparent); }
+
+/* ---------- Hero ---------- */
+.lp-hero { padding: clamp(28px, 4vw, 48px) 0 clamp(32px, 5vw, 64px); }
+.lp-hero .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 24px; }
+.lp-hero .lead { max-width: 34em; }
+.lp-hero .hero__visual { min-height: 0; margin-right: clamp(-80px, -4vw, 0px); }
+.lp-hero__art { width: 100%; }
+.lp-ticks { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; font-size: 14px; color: var(--text-muted); }
+.lp-ticks li { display: flex; align-items: center; gap: 7px; }
+.lp-ticks .ic { color: var(--primary); stroke-width: 2.6; }
+.lp-hero__po { right: 0; top: 34%; width: 188px; display: flex; flex-direction: column; gap: 8px; }
+.lp-hero__num { font-size: 26px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.lp-hero__num small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--text-muted); }
+.lp-hero__dp { left: 2%; top: 47%; }
+.lp-hero__rekap { left: 30%; bottom: -3%; }
+@media (max-width: 1023px) {
+  .lp-hero .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .lp-hero .hero__visual { width: min(100%, 640px); margin: 0 auto; }
+}
+@media (max-width: 639px) { .lp-hero__dp { display: none; } .lp-hero__po { top: 44%; width: 158px; padding: 10px 12px; } .lp-hero__num { font-size: 20px; } .lp-hero__rekap { left: 4px; bottom: -8%; } }
+
+/* ---------- Deretan nama usaha ---------- */
+.lp-logos { padding: 24px 0 8px; }
+
+/* ---------- Panggung dashboard ---------- */
+.lp-stage { position: relative; max-width: 1040px; margin: 0 auto; padding-bottom: 40px; }
+.mock { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-radius: var(--r-xl); background: #fff; box-shadow: 0 2px 6px rgba(38,66,120,.05), 0 60px 110px -50px rgba(30,64,140,.55); overflow: hidden; }
+.mock__side { display: flex; flex-direction: column; gap: 4px; padding: 22px 16px; }
+.mock__logo { font-size: 17px; margin: 0 8px 16px; } .mock__logo svg { width: 24px; height: 24px; }
+.mock__nav { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; font-size: 13px; color: var(--text-muted); }
+.mock__nav.is-on { background: var(--primary); color: #fff; font-weight: 500; }
+.mock__main { display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--c-snow); }
+.mock__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mock__tile { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 14px; background: #fff; box-shadow: var(--sh-sm); }
+.mock__tile .stat__value { font-size: clamp(16px, 2.1vw, 24px); }
+.mock__bars { display: grid; grid-template-columns: repeat(8, 1fr); height: 190px; }
+.mock__bars span { position: relative; width: 14px; margin: 0 auto; border-radius: 7px; background: #EDF2FA; }
+.mock__bars i { position: absolute; inset: auto 0 0; border-radius: 7px; background: #A9C6FF; }
+.mock__bars .is-on i { background: var(--primary); }
+.lp-stage__mitra { position: absolute; right: -56px; bottom: 0; width: 300px; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--sh-lg); }
+.lp-stage__tutup { position: absolute; left: -48px; bottom: 6px; padding: 18px 22px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--sh-lg); }
+.lp-stage__hari { font-size: 32px; font-weight: 600; letter-spacing: -.04em; line-height: 1; color: var(--primary); }
+@media (max-width: 1199px) { .lp-stage__mitra { right: -8px; } .lp-stage__tutup { left: -8px; } }
+@media (max-width: 767px) {
+  .mock { grid-template-columns: minmax(0, 1fr); } .mock__side { display: none; }
+  .mock__main { padding: 16px; } .mock__stats { gap: 8px; } 
+  .mock__stats .xs { font-size: 11px; white-space: nowrap; } .mock__tile .stat__value { font-size: 14px; white-space: nowrap; } .mock__tile { padding: 10px; } .mock__bars { height: 150px; }
+  .lp-stage { padding-bottom: 0; }
+  .lp-stage__mitra, .lp-stage__tutup { position: relative; inset: auto; width: auto; margin: -18px 12px 0; }
+  .lp-stage__tutup { display: none; }
+}
+
+/* ---------- Empat langkah: objek 3D menyembul di atas kartu ---------- */
+.lp-steps { overflow-x: clip; }
+.lp-steps::before { content: ""; position: absolute; z-index: -1; width: 620px; height: 620px; right: -260px; top: -60px; background: url(/assets/img/3d/ring.webp) center / contain no-repeat; opacity: .75; }
+.lp-steps__list { list-style: none; padding-top: 84px; }
+.lp-step { display: flex; flex-direction: column; gap: 8px; padding: 0 22px 26px; }
+.lp-step img { width: 190px; height: 190px; margin: -96px auto 8px; object-fit: contain; }
+.lp-step__no { font-size: 13px; font-weight: 600; color: var(--primary); }
+@media (max-width: 1023px) { .lp-steps__list { row-gap: 104px; } }
+@media (max-width: 639px) {
+  .lp-steps::before { display: none; }
+  .lp-steps__list { row-gap: 16px; padding-top: 0; }
+  .lp-step { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; padding: 18px 18px 18px 10px; }
+  .lp-step img { grid-row: 1 / 4; width: 104px; height: 104px; margin: 0; align-self: center; }
+}
+
+/* ---------- Papan pesanan dalam perspektif ---------- */
+.lp-roles { overflow-x: clip; }
+.lp-board { position: relative; height: 470px; perspective: 1500px; perspective-origin: 50% 0; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.lp-board__plane { position: absolute; left: 50%; top: 10px; width: 1120px; margin-left: -560px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; transform: rotateX(38deg) rotateZ(-11deg) scale(1.04); transform-style: preserve-3d; }
+.lp-board__col { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; background: #E9EFF9; box-shadow: 0 50px 60px -30px rgba(30,64,140,.35); }
+.lp-board__card { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background: #fff; box-shadow: 0 14px 22px -12px rgba(30,64,140,.35); }
+.lp-board__col:nth-child(2) .lp-board__card:nth-child(3) { transform: translateZ(46px); box-shadow: 0 50px 50px -20px rgba(30,64,140,.45); outline: 2px solid var(--primary); }
+.lp-roles__list { gap: 40px; padding-top: 8px; }
+@media (max-width: 767px) { .lp-board { height: 330px; } .lp-board__plane { transform: scale(.62) rotateX(36deg) rotateZ(-11deg); transform-origin: 50% 0; } .lp-roles__list { gap: 44px; } }
+
+/* ---------- Dua kolom ---------- */
+.lp-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.lp-portal__art { position: relative; }
+.lp-portal__art > img { width: 100%; }
+.lp-portal__price { position: absolute; left: 0; bottom: 21%; display: flex; align-items: center; gap: 12px; }
+.lp-portal__price .price { margin-left: 8px; color: var(--primary); }
+.lp-portal__paid { position: absolute; right: 0; top: 20%; }
+@media (max-width: 899px) { .lp-split { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Pernyataan + sebelum/sesudah ---------- */
+.lp-statement { max-width: 21em; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; font-size: clamp(26px, 3.5vw, 42px); line-height: 1.24; }
+.lp-statement b { font-weight: inherit; color: var(--primary); }
+.lp-compare .grid { max-width: 980px; margin: 0 auto; gap: 0; align-items: center; }
+.lp-compare__old { padding: 36px 40px; border-radius: var(--r-xl) 0 0 var(--r-xl); background: #E9EEF6; }
+.lp-compare__old .feature-list { color: var(--text-muted); }
+.lp-compare__new { padding: 48px 44px; border-radius: var(--r-xl); }
+.lp-compare .feature-list { gap: 14px; } .lp-compare .feature-list li { font-size: 15px; }
+@media (max-width: 639px) { .lp-compare__old { border-radius: var(--r-xl) var(--r-xl) 0 0; padding: 28px 24px 40px; } .lp-compare__new { margin-top: -18px; padding: 32px 24px; } }
+
+.lp-quote { font-size: 17px; line-height: 1.55; letter-spacing: -.01em; }
+.lp-calc__out { padding: 16px 22px; border-radius: 14px; background: #fff; color: var(--text); }
+.lp-split__art { width: min(400px, 80%); margin-inline: auto; }
+.card--dark .lp-calc__out .muted, .card--dark .lp-calc__out .subtle { color: var(--text-muted); }
+.lp-link { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.lp-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 32px clamp(32px, 6vw, 80px); align-items: start; }
+.lp-faq .faq { max-width: none; width: 100%; } .lp-faq .section-head { margin-bottom: 0; }
+@media (max-width: 899px) { .lp-faq { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Ajakan penutup: lengan robot turun dari tepi atas ---------- */
+.lp-cta { padding: 24px 0 clamp(64px, 8vw, 112px); }
+.lp-cta__band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: 0 clamp(20px, 5vw, 72px) 0 0; text-align: left; border-radius: 28px; overflow: hidden; background: radial-gradient(#BFD2F3 1.1px, transparent 1.3px) 0 0 / 22px 22px, linear-gradient(120deg, #DCE8FF, #EDF3FF 55%, #fff); }
+.lp-cta__band > img { width: 100%; align-self: start; }
+.lp-cta__copy { padding-block: 40px; }
+@media (max-width: 767px) { .lp-cta__band { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0; } .lp-cta__copy { padding: 8px 24px 36px; } }

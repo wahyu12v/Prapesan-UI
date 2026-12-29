@@ -159,7 +159,7 @@ export default function Page() {
                         <div className="cell-user">
                           <img
                             className="thumb"
-                            src="/assets/img/produk/set-zahwa.svg"
+                            src="/assets/img/produk/set-zahwa.webp"
                             alt="Set Zahwa"
                             loading="lazy"
                             width="400"
@@ -236,7 +236,7 @@ export default function Page() {
                         <div className="cell-user">
                           <img
                             className="thumb"
-                            src="/assets/img/produk/gamis-kaila.svg"
+                            src="/assets/img/produk/gamis-kaila.webp"
                             alt="Gamis Kaila Linen"
                             loading="lazy"
                             width="400"
@@ -313,7 +313,7 @@ export default function Page() {
                         <div className="cell-user">
                           <img
                             className="thumb"
-                            src="/assets/img/produk/khimar-aisyah.svg"
+                            src="/assets/img/produk/khimar-aisyah.webp"
                             alt="Khimar Aisyah Jersey"
                             loading="lazy"
                             width="400"
@@ -466,7 +466,7 @@ export default function Page() {
                 <span>Produk</span>
                 <span>3 produk · 750 pcs</span>
               </div>
-              <div className="kv">
+              <div data-owner-only="" className="kv">
                 <span>Estimasi omzet</span>
                 <span>Rp 168 – 210 jt</span>
               </div>

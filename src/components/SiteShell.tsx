@@ -68,7 +68,7 @@ export default function SiteShell({ active, children }: { active?: string; child
         <div className="container">
           <div className="site-footer__grid">
             <div className="stack gap-4">
-              <Logo light />
+              <Logo />
               <p className="small" style={{ maxWidth: 320 }}>
                 Sistem pre order untuk UMKM Indonesia: pesanan, tagihan, dan rekap produksi dalam satu tempat.
               </p>

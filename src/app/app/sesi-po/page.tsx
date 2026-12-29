@@ -88,7 +88,7 @@ export default function Page() {
           </div>
           <hr className="divider" />
           <div className="row between">
-            <div>
+            <div data-owner-only="">
               <div className="xs subtle">Omzet</div>
               <div className="semibold num">Rp 157,9 jt</div>
             </div>
@@ -137,7 +137,7 @@ export default function Page() {
           </div>
           <hr className="divider" />
           <div className="row between">
-            <div>
+            <div data-owner-only="">
               <div className="xs subtle">Omzet</div>
               <div className="semibold num">Rp 3,7 jt</div>
             </div>
@@ -186,7 +186,7 @@ export default function Page() {
           </div>
           <hr className="divider" />
           <div className="row between">
-            <div>
+            <div data-owner-only="">
               <div className="xs subtle">Omzet</div>
               <div className="semibold num">—</div>
             </div>
@@ -235,7 +235,7 @@ export default function Page() {
           </div>
           <hr className="divider" />
           <div className="row between">
-            <div>
+            <div data-owner-only="">
               <div className="xs subtle">Omzet</div>
               <div className="semibold num">—</div>
             </div>
@@ -290,7 +290,7 @@ export default function Page() {
           </div>
           <hr className="divider" />
           <div className="row between">
-            <div>
+            <div data-owner-only="">
               <div className="xs subtle">Omzet</div>
               <div className="semibold num">Rp 184,6 jt</div>
             </div>

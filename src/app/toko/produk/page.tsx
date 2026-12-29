@@ -37,7 +37,7 @@ export default function Page() {
             <div className="row gap-3">
               <img
                 className="thumb"
-                src="/assets/img/produk/gamis-alesha.svg"
+                src="/assets/img/produk/gamis-alesha.webp"
                 alt=""
                 loading="lazy"
                 width="400"
@@ -218,7 +218,7 @@ export default function Page() {
         <div className="stack gap-3">
           <div className="pdp__img">
             <img
-              src="/assets/img/produk/gamis-alesha.svg"
+              src="/assets/img/produk/gamis-alesha.webp"
               alt="Gamis Alesha warna Dusty Rose"
               loading="lazy"
               width="400"
@@ -231,16 +231,16 @@ export default function Page() {
               style={{ borderRadius: '12px', outline: '2px solid var(--primary)', outlineOffset: '2px' }}
               aria-label="Foto 1"
             >
-              <img src="/assets/img/produk/gamis-alesha.svg" alt="" loading="lazy" width="400" height="400" />
+              <img src="/assets/img/produk/gamis-alesha.webp" alt="" loading="lazy" width="400" height="400" />
             </button>
             <button className="pdp__img" style={{ borderRadius: '12px' }} aria-label="Foto 2">
-              <img src="/assets/img/produk/gamis-raya.svg" alt="" loading="lazy" width="400" height="400" />
+              <img src="/assets/img/produk/gamis-raya.webp" alt="" loading="lazy" width="400" height="400" />
             </button>
             <button className="pdp__img" style={{ borderRadius: '12px' }} aria-label="Foto 3">
-              <img src="/assets/img/produk/gamis-kaila.svg" alt="" loading="lazy" width="400" height="400" />
+              <img src="/assets/img/produk/gamis-kaila.webp" alt="" loading="lazy" width="400" height="400" />
             </button>
             <button className="pdp__img" style={{ borderRadius: '12px' }} aria-label="Foto 4">
-              <img src="/assets/img/produk/set-zahwa.svg" alt="" loading="lazy" width="400" height="400" />
+              <img src="/assets/img/produk/set-zahwa.webp" alt="" loading="lazy" width="400" height="400" />
             </button>
           </div>
         </div>{' '}
@@ -255,9 +255,9 @@ export default function Page() {
           </div>{' '}
           <div
             className="card card--flat stack gap-2"
-            style={{ padding: '16px 18px', background: 'var(--c-yellow-soft)', borderColor: '#F5D565' }}
+            style={{ padding: '16px 18px', background: 'var(--c-blue-50)', borderColor: '#B7D0FF' }}
           >
-            <span className="xs semibold" style={{ color: 'var(--c-amber)' }}>
+            <span className="xs semibold" style={{ color: 'var(--c-blue-600)' }}>
               HARGA RESELLER KAMU
             </span>
             <div className="row gap-3">
@@ -289,7 +289,7 @@ export default function Page() {
               </label>
               <label title="Broken White">
                 <input className="sr-only" type="radio" name="w" aria-label="Broken White" />
-                <span className="swatch" style={{ background: '#EFE9DD' }} />
+                <span className="swatch" style={{ background: '#EAEEF5' }} />
               </label>
             </div>
           </fieldset>{' '}

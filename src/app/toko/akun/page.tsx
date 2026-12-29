@@ -20,7 +20,7 @@ export default function Page() {
       </div>{' '}
       <div
         className="card card--flat stack gap-2"
-        style={{ padding: '16px 18px', background: 'var(--c-yellow-soft)', borderColor: '#F5D565' }}
+        style={{ padding: '16px 18px', background: 'var(--c-blue-50)', borderColor: '#B7D0FF' }}
       >
         <div className="row between">
           <span className="small semibold">Naik ke level Agen</span>

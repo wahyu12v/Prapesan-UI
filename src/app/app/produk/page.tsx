@@ -375,7 +375,7 @@ export default function Page() {
                   <div className="cell-user">
                     <img
                       className="thumb"
-                      src="/assets/img/produk/gamis-alesha.svg"
+                      src="/assets/img/produk/gamis-alesha.webp"
                       alt="Gamis Alesha"
                       loading="lazy"
                       width="400"
@@ -487,7 +487,7 @@ export default function Page() {
                   <div className="cell-user">
                     <img
                       className="thumb"
-                      src="/assets/img/produk/khimar-nadia.svg"
+                      src="/assets/img/produk/khimar-nadia.webp"
                       alt="Khimar Syar'i Nadia"
                       loading="lazy"
                       width="400"
@@ -599,7 +599,7 @@ export default function Page() {
                   <div className="cell-user">
                     <img
                       className="thumb"
-                      src="/assets/img/produk/set-zahwa.svg"
+                      src="/assets/img/produk/set-zahwa.webp"
                       alt="Set Zahwa"
                       loading="lazy"
                       width="400"
@@ -711,7 +711,7 @@ export default function Page() {
                   <div className="cell-user">
                     <img
                       className="thumb"
-                      src="/assets/img/produk/pashmina-voal.svg"
+                      src="/assets/img/produk/pashmina-voal.webp"
                       alt="Pashmina Voal"
                       loading="lazy"
                       width="400"
@@ -823,7 +823,7 @@ export default function Page() {
                   <div className="cell-user">
                     <img
                       className="thumb"
-                      src="/assets/img/produk/hampers-nastar.svg"
+                      src="/assets/img/produk/hampers-nastar.webp"
                       alt="Hampers Nastar Premium"
                       loading="lazy"
                       width="400"
@@ -935,7 +935,7 @@ export default function Page() {
                   <div className="cell-user">
                     <img
                       className="thumb"
-                      src="/assets/img/produk/serum-glow.svg"
+                      src="/assets/img/produk/serum-glow.webp"
                       alt="Serum Glow 20 ml"
                       loading="lazy"
                       width="400"
@@ -1047,7 +1047,7 @@ export default function Page() {
                   <div className="cell-user">
                     <img
                       className="thumb"
-                      src="/assets/img/produk/gamis-kaila.svg"
+                      src="/assets/img/produk/gamis-kaila.webp"
                       alt="Gamis Kaila Linen"
                       loading="lazy"
                       width="400"
@@ -1159,7 +1159,7 @@ export default function Page() {
                   <div className="cell-user">
                     <img
                       className="thumb"
-                      src="/assets/img/produk/khimar-aisyah.svg"
+                      src="/assets/img/produk/khimar-aisyah.webp"
                       alt="Khimar Aisyah Jersey"
                       loading="lazy"
                       width="400"

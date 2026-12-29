@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from '@/components/Logo';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Onboarding · Profil usaha' };
@@ -8,21 +9,7 @@ export default function Page() {
     <>
       <div className="onboard">
         <header className="onboard__top">
-          <Link className="logo" href="/" aria-label="Prapesan, ke beranda">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <rect width="32" height="32" rx="9" fill="#14213D" />
-              <path
-                d="M11 25V9h6.2a5 5 0 0 1 0 10H11"
-                fill="none"
-                stroke="#F7F3EA"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="22.5" cy="23.5" r="3.4" fill="#F2B705" />
-            </svg>
-            <span>prapesan</span>
-          </Link>
+          <Logo />
           <div className="row gap-3 hide-mobile">
             <span className="small muted">Langkah 1 dari 4</span>
             <div style={{ width: '160px' }}>
@@ -88,7 +75,7 @@ export default function Page() {
                   style={{ padding: '0', overflow: 'hidden', gap: '0', position: 'relative' }}
                 >
                   <input type="radio" name="jenis" defaultChecked />
-                  <img src="/assets/img/produk/gamis-alesha.svg" alt="" loading="lazy" width="400" height="400" />
+                  <img src="/assets/img/produk/gamis-alesha.webp" alt="" loading="lazy" width="400" height="400" />
                   <span className="small semibold" style={{ padding: '10px 12px' }}>
                     Fashion &amp; hijab
                   </span>
@@ -98,7 +85,7 @@ export default function Page() {
                   style={{ padding: '0', overflow: 'hidden', gap: '0', position: 'relative' }}
                 >
                   <input type="radio" name="jenis" />
-                  <img src="/assets/img/produk/hampers-nastar.svg" alt="" loading="lazy" width="400" height="400" />
+                  <img src="/assets/img/produk/hampers-nastar.webp" alt="" loading="lazy" width="400" height="400" />
                   <span className="small semibold" style={{ padding: '10px 12px' }}>
                     Kuliner &amp; hampers
                   </span>
@@ -108,7 +95,7 @@ export default function Page() {
                   style={{ padding: '0', overflow: 'hidden', gap: '0', position: 'relative' }}
                 >
                   <input type="radio" name="jenis" />
-                  <img src="/assets/img/produk/serum-glow.svg" alt="" loading="lazy" width="400" height="400" />
+                  <img src="/assets/img/produk/serum-glow.webp" alt="" loading="lazy" width="400" height="400" />
                   <span className="small semibold" style={{ padding: '10px 12px' }}>
                     Skincare &amp; kosmetik
                   </span>
@@ -118,7 +105,7 @@ export default function Page() {
                   style={{ padding: '0', overflow: 'hidden', gap: '0', position: 'relative' }}
                 >
                   <input type="radio" name="jenis" />
-                  <img src="/assets/img/produk/tas-anyaman.svg" alt="" loading="lazy" width="400" height="400" />
+                  <img src="/assets/img/produk/tas-anyaman.webp" alt="" loading="lazy" width="400" height="400" />
                   <span className="small semibold" style={{ padding: '10px 12px' }}>
                     Kerajinan &amp; lainnya
                   </span>

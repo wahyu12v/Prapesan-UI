@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from '@/components/Logo';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Onboarding · Level harga' };
@@ -8,21 +9,7 @@ export default function Page() {
     <>
       <div className="onboard">
         <header className="onboard__top">
-          <Link className="logo" href="/" aria-label="Prapesan, ke beranda">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <rect width="32" height="32" rx="9" fill="#14213D" />
-              <path
-                d="M11 25V9h6.2a5 5 0 0 1 0 10H11"
-                fill="none"
-                stroke="#F7F3EA"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="22.5" cy="23.5" r="3.4" fill="#F2B705" />
-            </svg>
-            <span>prapesan</span>
-          </Link>
+          <Logo />
           <div className="row gap-3 hide-mobile">
             <span className="small muted">Langkah 2 dari 4</span>
             <div style={{ width: '160px' }}>

@@ -40,12 +40,12 @@ export function downloadCsv(name: string, rows: string[][]) {
 }
 
 /* ---------- Cetak ---------- */
-const PRINT_CSS = `*{box-sizing:border-box}body{margin:0;padding:24px;font:13px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:#14213D;background:#fff}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #E7E1D4}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#5B6475}.r{text-align:right}.muted{color:#5B6475}.brand{display:flex;align-items:center;gap:8px;font:700 18px Outfit,sans-serif}
-.brand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#14213D;color:#FDE68A;font-style:normal}
-.row{display:flex;justify-content:space-between;gap:16px}.total{font:700 18px Outfit,sans-serif}.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:#E6F4EC;color:#1F7A4D;font-weight:700;font-size:12px}
-.labels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.label{border:1.5px dashed #14213D;border-radius:10px;padding:14px;break-inside:avoid}.label h3{font-size:16px}
+const PRINT_CSS = `*{box-sizing:border-box}body{margin:0;padding:24px;font:13px/1.5 Geist,system-ui,sans-serif;color:#24384D;background:#fff}
+h1,h2,h3{font-family:Geist,system-ui,sans-serif;margin:0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #E3E9F2}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#566779}.r{text-align:right}.muted{color:#566779}.brand{display:flex;align-items:center;gap:8px;font:700 18px Geist,sans-serif}
+.brand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#24384D;color:#CFE0FF;font-style:normal}
+.row{display:flex;justify-content:space-between;gap:16px}.total{font:700 18px Geist,sans-serif}.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:#E6F4EC;color:#1F7A4D;font-weight:700;font-size:12px}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.label{border:1.5px dashed #24384D;border-radius:10px;padding:14px;break-inside:avoid}.label h3{font-size:16px}
 @page{margin:12mm}`;
 
 /** Pratinjau cetak di dialog; tombol "Cetak" membuka dialog cetak browser (bisa simpan sebagai PDF). */
@@ -70,18 +70,18 @@ function hash(s: string) {
 
 export function qrSvg(text: string, size = 200) {
   const n = 25, r = hash(text), u = size / n;
-  const finder = (x: number, y: number) => `<rect x="${x * u}" y="${y * u}" width="${7 * u}" height="${7 * u}" fill="#14213D"/><rect x="${(x + 1) * u}" y="${(y + 1) * u}" width="${5 * u}" height="${5 * u}" fill="#fff"/><rect x="${(x + 2) * u}" y="${(y + 2) * u}" width="${3 * u}" height="${3 * u}" fill="#14213D"/>`;
+  const finder = (x: number, y: number) => `<rect x="${x * u}" y="${y * u}" width="${7 * u}" height="${7 * u}" fill="#24384D"/><rect x="${(x + 1) * u}" y="${(y + 1) * u}" width="${5 * u}" height="${5 * u}" fill="#fff"/><rect x="${(x + 2) * u}" y="${(y + 2) * u}" width="${3 * u}" height="${3 * u}" fill="#24384D"/>`;
   let cells = '';
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const inFinder = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
     if (!inFinder && r() > 0.52) cells += `<rect x="${x * u}" y="${y * u}" width="${u}" height="${u}"/>`;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="${size}" height="${size}" fill="#fff"/><g fill="#14213D">${cells}</g>${finder(0, 0)}${finder(n - 7, 0)}${finder(0, n - 7)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="${size}" height="${size}" fill="#fff"/><g fill="#24384D">${cells}</g>${finder(0, 0)}${finder(n - 7, 0)}${finder(0, n - 7)}</svg>`;
 }
 
 export function barcodeSvg(text: string, w = 220, hgt = 46) {
   const r = hash(text);
   let x = 0, bars = '';
   while (x < w) { const bw = 1 + Math.floor(r() * 3); if (r() > 0.4) bars += `<rect x="${x}" width="${bw}" height="${hgt}"/>`; x += bw + 1; }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${hgt}" width="${w}" height="${hgt}"><g fill="#14213D">${bars}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${hgt}" width="${w}" height="${hgt}"><g fill="#24384D">${bars}</g></svg>`;
 }

@@ -48,7 +48,7 @@ export default function Page() {
     >
       {' '}
       <div className="grid grid-4 keep-2">
-        <div className="card stat">
+        <div data-owner-only="" className="card stat">
           <div className="row between">
             <span className="stat__label">Omzet bulan ini</span>
             <span className="icon-box icon-box--sm">
@@ -141,7 +141,7 @@ export default function Page() {
         </div>
       </div>{' '}
       <div className="layout-aside">
-        <section className="card">
+        <section data-owner-only="" className="card">
           <div className="card__head">
             <div className="stack gap-1">
               <h3 className="h4">Omzet per minggu</h3>

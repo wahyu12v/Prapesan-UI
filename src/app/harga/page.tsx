@@ -307,10 +307,7 @@ export default function Page() {
                   <span>Rp 250 jt</span>
                 </div>
               </div>
-              <div
-                className="stack gap-1"
-                style={{ padding: '16px 22px', borderRadius: '14px', background: '#fff', color: 'var(--text)' }}
-              >
+              <div className="stack gap-1 lp-calc__out">
                 <span className="xs subtle">Estimasi paket Usaha</span>
                 <span className="h2 num" data-calc-fee="">
                   Rp 399.000 / bulan
@@ -334,7 +331,7 @@ export default function Page() {
                   <tr>
                     <th style={{ width: '40%' }}>Fitur</th>
                     <th className="t-center">Mulai</th>
-                    <th className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <th className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       Usaha
                     </th>
                     <th className="t-center">Jaringan</th>
@@ -346,7 +343,7 @@ export default function Page() {
                     <td className="t-center" style={{}}>
                       Hingga 50
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       Tak terbatas
                     </td>
                     <td className="t-center" style={{}}>
@@ -358,7 +355,7 @@ export default function Page() {
                     <td className="t-center" style={{}}>
                       3
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       Tak terbatas
                     </td>
                     <td className="t-center" style={{}}>
@@ -370,7 +367,7 @@ export default function Page() {
                     <td className="t-center" style={{}}>
                       1
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       Tak terbatas
                     </td>
                     <td className="t-center" style={{}}>
@@ -396,7 +393,7 @@ export default function Page() {
                         </svg>
                       </span>
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       <span className="t-success" aria-label="Ya">
                         <svg
                           className="ic"
@@ -436,7 +433,7 @@ export default function Page() {
                     <td className="t-center" style={{}}>
                       DP saja
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       <span className="t-success" aria-label="Ya">
                         <svg
                           className="ic"
@@ -490,7 +487,7 @@ export default function Page() {
                         </svg>
                       </span>
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       <span className="t-success" aria-label="Ya">
                         <svg
                           className="ic"
@@ -532,7 +529,7 @@ export default function Page() {
                         —
                       </span>
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       <span className="t-success" aria-label="Ya">
                         <svg
                           className="ic"
@@ -574,7 +571,7 @@ export default function Page() {
                         —
                       </span>
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       <span className="t-success" aria-label="Ya">
                         <svg
                           className="ic"
@@ -614,7 +611,7 @@ export default function Page() {
                     <td className="t-center" style={{}}>
                       1
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       5
                     </td>
                     <td className="t-center" style={{}}>
@@ -628,7 +625,7 @@ export default function Page() {
                         —
                       </span>
                     </td>
-                    <td className="t-center" style={{ background: 'var(--c-yellow-soft)' }}>
+                    <td className="t-center" style={{ background: 'var(--c-blue-50)' }}>
                       <span className="t-success" aria-label="Ya">
                         <svg
                           className="ic"

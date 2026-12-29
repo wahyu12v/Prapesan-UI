@@ -40,7 +40,7 @@ export default function Page() {
       aside={
         <aside className="card card--dark on-dark card--pad stack gap-4 info-aside">
           <h2 className="h3">Butuh bantuan langsung?</h2>
-          <p className="small" style={{ color: '#B8BFCC' }}>Senin–Sabtu, 08.00–20.00 WIB. Rata-rata dibalas dalam 5 menit.</p>
+          <p className="small" style={{ color: '#D6E4FF' }}>Senin–Sabtu, 08.00–20.00 WIB. Rata-rata dibalas dalam 5 menit.</p>
           <a className="btn btn--accent" href="#" data-act="wa" data-text="Halo tim Prapesan, saya butuh bantuan.">Chat WhatsApp</a>
           <Link className="btn btn--secondary" href="/demo">Jadwalkan demo</Link>
         </aside>

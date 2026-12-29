@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CtaBand from '@/components/CtaBand';
 import SiteShell from '@/components/SiteShell';
 import type { Metadata } from 'next';
 
@@ -8,13 +9,16 @@ export default function Page() {
   return (
     <SiteShell active="Fitur">
       {' '}
-      <section className="hero" style={{ paddingBottom: '40px' }}>
-        <div className="container section-head" style={{ marginBottom: '0' }}>
+      <section className="hero" style={{ paddingBlock: '24px 40px' }}>
+        <div className="container lp-split">
+          <div className="stack gap-5">
           <span className="eyebrow">Fitur lengkap</span>
           <h1 className="display">Semua yang dibutuhkan UMKM untuk jualan PO</h1>
           <p className="lead">
             Dirancang dari alur PO yang biasa dijalankan lewat chat dan spreadsheet, lalu dibuat otomatis.
           </p>
+          </div>
+          <img className="lp-split__art" src="/assets/img/3d/clipboard.webp" alt="" width="600" height="600" />
         </div>
       </section>{' '}
       <section className="section" style={{ paddingTop: '0' }}>
@@ -453,34 +457,7 @@ export default function Page() {
       </section>{' '}
       <section className="section" style={{ paddingTop: '0' }}>
         <div className="container">
-          <div className="card card--dark on-dark cta-band stack gap-5" style={{ alignItems: 'center' }}>
-            <h2 className="h1" style={{ maxWidth: '720px' }}>
-              Siap buka PO berikutnya tanpa ribet?
-            </h2>
-            <p className="lead" style={{ color: '#C9CFDA', maxWidth: '620px' }}>
-              Coba gratis 14 hari, atau ngobrol dulu dengan tim kami. Setup dibantu sampai jalan.
-            </p>
-            <div className="row wrap center gap-3">
-              <Link className="btn btn--primary btn--lg" href="/daftar">
-                <span>Coba gratis 14 hari</span>
-              </Link>
-              <a data-act="wa" className="btn btn--secondary btn--lg" href="#">
-                <svg
-                  className="ic ic-sm"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                </svg>
-                <span>Konsultasi via WhatsApp</span>
-              </a>
-            </div>
-          </div>
+          <CtaBand />
         </div>
       </section>
     </SiteShell>

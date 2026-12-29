@@ -97,7 +97,7 @@ export default function Page() {
                         <div className="cell-user">
                           <img
                             className="thumb"
-                            src="/assets/img/produk/gamis-alesha.svg"
+                            src="/assets/img/produk/gamis-alesha.webp"
                             alt="Gamis Alesha"
                             loading="lazy"
                             width="400"
@@ -116,7 +116,7 @@ export default function Page() {
                         <div className="cell-user">
                           <img
                             className="thumb"
-                            src="/assets/img/produk/gamis-alesha.svg"
+                            src="/assets/img/produk/gamis-alesha.webp"
                             alt="Gamis Alesha"
                             loading="lazy"
                             width="400"
@@ -135,7 +135,7 @@ export default function Page() {
                         <div className="cell-user">
                           <img
                             className="thumb"
-                            src="/assets/img/produk/khimar-nadia.svg"
+                            src="/assets/img/produk/khimar-nadia.webp"
                             alt="Khimar Syar'i Nadia"
                             loading="lazy"
                             width="400"

@@ -39,11 +39,11 @@ export default function Page() {
           </div>
           <div className="kv">
             <span>DP dibayar</span>
-            <span>Rp 1.915.000</span>
+            <span>Rp 1.945.000</span>
           </div>
           <div className="kv">
             <span>Sisa pelunasan</span>
-            <span>Rp 1.915.000 + ongkir</span>
+            <span>Rp 1.945.000 + ongkir</span>
           </div>
           <div className="kv">
             <span>Jatuh tempo pelunasan</span>

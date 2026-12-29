@@ -104,20 +104,31 @@ function chooseSession(btn: HTMLElement) {
 
 /* ---------- Detail pesanan ---------- */
 const DETAIL = 'detail:PO-2B-0246';
+const CONFIRM_TOP = 'main .page-head [data-loading="DP dikonfirmasi"]';
+/** Status PO-2B-0246 di tabel Pesanan & Beranda mengikuti hasil konfirmasi di halaman detail. */
+function syncDetailRow() {
+  const state = get(DETAIL, '');
+  if (!state) return;
+  $$<HTMLTableRowElement>('main tbody tr').filter((tr) => /PO-2B-0246/.test(tr.textContent || ''))
+    .forEach((tr) => setBadge($('.badge', tr), state === 'lunas' ? 'DP lunas' : 'Ditolak'));
+}
 function applyDetail(state: string) {
   const card = $$('main section.card').find((s) => /Bukti transfer DP/.test(s.textContent || ''));
   if (!card) return;
   const badge = $('.card__head .badge', card);
   const actions = $('.row.gap-3.mt-2', card);
   const steps = $$('.timeline__item');
+  const head = $('.page-head .badge');
+  const topBtn = $(CONFIRM_TOP);
+  if (state && topBtn) topBtn.style.display = 'none';
   if (state === 'lunas') {
-    setBadge(badge, 'DP lunas');
+    setBadge(badge, 'DP lunas'); setBadge(head, 'DP lunas');
     steps[1]?.classList.replace('is-current', 'is-done');
     if (steps[2]) { steps[2].className = 'timeline__item is-done'; $('.xs', steps[2])!.textContent = get('detail:time', nowLabel()); }
     if (steps[3]) steps[3].className = 'timeline__item is-current';
     actions?.replaceWith(h('div', { class: 'alert alert--success', text: 'DP dikonfirmasi. Mitra sudah menerima notifikasi WhatsApp.' }));
   } else if (state === 'ditolak') {
-    setBadge(badge, 'Ditolak');
+    setBadge(badge, 'Ditolak'); setBadge(head, 'Ditolak');
     actions?.replaceWith(h('div', { class: 'alert alert--danger', text: `Bukti ditolak: ${get('detail:reason', 'nominal tidak sesuai')}. Mitra diminta mengunggah ulang.` }));
   }
 }
@@ -154,6 +165,7 @@ register({
 
 export function bindOrders(path: string, signal: AbortSignal) {
   syncNavBadge();
+  if (path === '/app/pesanan' || path === '/app') syncDetailRow();
   if (path === '/app/pesanan') {
     const t = $<HTMLTableElement>('#ps-p0 table');
     if (t) renderInto(t, orders());
@@ -165,7 +177,7 @@ export function bindOrders(path: string, signal: AbortSignal) {
   }
   if (path === '/app/pesanan-detail') {
     applyDetail(get(DETAIL, ''));
-    $$('main [data-loading="Lunas"]').forEach((b) => b.addEventListener('prapesan:done', () => {
+    $$(`main [data-loading="Lunas"], ${CONFIRM_TOP}`).forEach((b) => b.addEventListener('prapesan:done', () => {
       set(DETAIL, 'lunas'); set('detail:time', nowLabel());
       setTimeout(() => { applyDetail('lunas'); toast({ title: 'DP Rp 12.150.000 dikonfirmasi', desc: 'Pesanan masuk rekap produksi' }); }, 900);
     }, { signal }));

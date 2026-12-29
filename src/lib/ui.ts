@@ -76,7 +76,7 @@ export function confetti() {
   if (reduced()) return;
   const box = document.body.appendChild(document.createElement('div'));
   box.className = 'confetti';
-  const cs = ['#F2B705', '#FDE68A', '#14213D', '#1F7A4D', '#DCEAFE'];
+  const cs = ['#4C8DFF', '#CFE0FF', '#24384D', '#1F7A4D', '#DCEAFE'];
   for (let i = 0; i < 70; i++) {
     const p = document.createElement('i');
     p.style.cssText = `left:${Math.random() * 100}%;background:${cs[i % 5]};animation-duration:${1.6 + Math.random() * 1.6}s;animation-delay:${Math.random() * 0.4}s;transform:rotate(${Math.random() * 180}deg)`;

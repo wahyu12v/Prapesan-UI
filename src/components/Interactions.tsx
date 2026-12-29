@@ -248,7 +248,7 @@ export default function Interactions() {
         out.textContent = rp(omzet);
         fee.textContent = rp(usaha) + ' / bulan';
         pct.textContent = '≈ ' + ((usaha / omzet) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '% dari omzet · paket Mulai: ' + rp(Math.min(omzet * 0.01, 99000));
-        r.style.background = `linear-gradient(90deg, var(--c-gold) ${((+r.value - +r.min) / (+r.max - +r.min)) * 100}%, rgba(255,255,255,.2) 0)`;
+        r.style.background = `linear-gradient(90deg, #fff ${((+r.value - +r.min) / (+r.max - +r.min)) * 100}%, rgba(255,255,255,.2) 0)`;
       };
       r.addEventListener('input', upd, on);
       upd();

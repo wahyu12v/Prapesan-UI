@@ -22,18 +22,16 @@ function hero() {
   if (copy) tl.from([...copy.children].filter((c) => c !== h1), { y: 26, autoAlpha: 0, duration: 1, stagger: 0.09 }, 0.35);
   if (h1) {
     SplitText.create(h1, {
-      // Per kata (bukan per baris): stabilo tetap satu span, pemenggalan baris persis seperti teks asli
+      // Per kata (bukan per baris): .mark tetap satu span, pemenggalan baris persis seperti teks asli
       type: 'words', mask: 'words', wordsClass: 'split-word', aria: 'auto', autoSplit: true,
       onSplit: (self) => {
-        const t = gsap.timeline({ defaults: { ease: M.ease }, delay: 0.05 });
-        t.from(self.words, { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.045 }, 0);
-        const marks = $$('.mark', h1); // stabilo bisa terpecah per baris
-        if (marks.length) t.fromTo(marks, { backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%', duration: 0.9, ease: 'power3.inOut' }, 0.7);
-        return t;
+        return gsap.from(self.words, { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.045, ease: M.ease, delay: 0.05 });
       },
     });
   }
   // Kartu visual: muncul dengan pegas, lalu melayang pelan & bereaksi ke kursor
+  const art = $('.lp-hero__art', h);
+  if (art) tl.from(art, { y: 40, autoAlpha: 0, scale: 0.94, duration: 1.3 }, 0.1);
   const floats = $$('.hero__visual .float', h);
   tl.from(floats, { y: 70, autoAlpha: 0, scale: 0.9, rotate: (i) => [-3, 2.5, -2, 3][i % 4], duration: 1.1, stagger: 0.12, ease: 'back.out(1.3)' }, 0.25);
   floats.forEach((f, i) => {
@@ -121,7 +119,7 @@ function magnetic() {
   return () => offs.forEach((f) => f());
 }
 
-/** Kartu gelap: sorotan cahaya emas mengikuti kursor. */
+/** Kartu gelap: sorotan cahaya mengikuti kursor. */
 function spotlight() {
   if (!finePointer()) return;
   const cards = $$('#konten .card--dark');

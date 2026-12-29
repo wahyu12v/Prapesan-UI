@@ -14,7 +14,7 @@ export default function Page() {
             <img
               className="thumb"
               style={{ width: '84px', height: '84px' }}
-              src="/assets/img/produk/gamis-alesha.svg"
+              src="/assets/img/produk/gamis-alesha.webp"
               alt="Gamis Alesha"
               loading="lazy"
               width="400"
@@ -75,7 +75,7 @@ export default function Page() {
                     </svg>
                   </button>
                 </div>
-                <span className="price">Rp 2.520.000</span>
+                <span className="price">Rp 2.580.000</span>
               </div>
             </div>
           </article>
@@ -83,7 +83,7 @@ export default function Page() {
             <img
               className="thumb"
               style={{ width: '84px', height: '84px' }}
-              src="/assets/img/produk/khimar-nadia.svg"
+              src="/assets/img/produk/khimar-nadia.webp"
               alt="Khimar Syar'i Nadia"
               loading="lazy"
               width="400"
@@ -152,7 +152,7 @@ export default function Page() {
             <img
               className="thumb"
               style={{ width: '84px', height: '84px' }}
-              src="/assets/img/produk/hampers-nastar.svg"
+              src="/assets/img/produk/hampers-nastar.webp"
               alt="Hampers Nastar Premium"
               loading="lazy"
               width="400"
@@ -241,7 +241,7 @@ export default function Page() {
           <div className="card__body stack gap-3">
             <div className="kv">
               <span>Subtotal (22 pcs)</span>
-              <span>Rp 3.890.000</span>
+              <span>Rp 3.950.000</span>
             </div>
             <div className="kv">
               <span>Diskon jumlah</span>
@@ -250,14 +250,14 @@ export default function Page() {
             <hr className="divider" />
             <div className="kv kv--total">
               <span>Total</span>
-              <span>Rp 3.830.000</span>
+              <span>Rp 3.890.000</span>
             </div>
             <div className="kv">
               <span>
                 <b>Bayar sekarang (DP 50%)</b>
               </span>
               <span>
-                <b>Rp 1.915.000</b>
+                <b>Rp 1.945.000</b>
               </span>
             </div>
             <Link className="btn btn--primary btn--lg btn--block" href="/toko/checkout">

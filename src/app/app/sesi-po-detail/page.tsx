@@ -220,7 +220,7 @@ export default function Page() {
           <span className="stat__value">832 pcs</span>
           <span className="stat__note t-muted">dari kuota 1.000</span>
         </div>
-        <div className="card stat">
+        <div data-owner-only="" className="card stat">
           <div className="row between">
             <span className="stat__label">Omzet</span>
             <span className="icon-box icon-box--sm">
@@ -318,7 +318,7 @@ export default function Page() {
                     <th>Produk</th>
                     <th>Kuota</th>
                     <th style={{ width: '30%' }}>Progres</th>
-                    <th className="t-right">Omzet</th>
+                    <th className="t-right" data-owner-only="">Omzet</th>
                     <th />
                   </tr>
                 </thead>
@@ -328,7 +328,7 @@ export default function Page() {
                       <div className="cell-user">
                         <img
                           className="thumb"
-                          src="/assets/img/produk/gamis-alesha.svg"
+                          src="/assets/img/produk/gamis-alesha.webp"
                           alt="Gamis Alesha"
                           loading="lazy"
                           width="400"
@@ -352,7 +352,7 @@ export default function Page() {
                         <div className="progress__bar" style={{ width: '91.33333333333333%' }} />
                       </div>
                     </td>
-                    <td className="t-right num semibold">Rp 117,8 jt</td>
+                    <td className="t-right num semibold" data-owner-only="">Rp 117,8 jt</td>
                     <td>
                       <button data-act="session-row" className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
                         <svg
@@ -377,7 +377,7 @@ export default function Page() {
                       <div className="cell-user">
                         <img
                           className="thumb"
-                          src="/assets/img/produk/khimar-nadia.svg"
+                          src="/assets/img/produk/khimar-nadia.webp"
                           alt="Khimar Syar'i Nadia"
                           loading="lazy"
                           width="400"
@@ -401,7 +401,7 @@ export default function Page() {
                         <div className="progress__bar" style={{ width: '78.4%' }} />
                       </div>
                     </td>
-                    <td className="t-right num semibold">Rp 20,6 jt</td>
+                    <td className="t-right num semibold" data-owner-only="">Rp 20,6 jt</td>
                     <td>
                       <button data-act="session-row" className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
                         <svg
@@ -426,7 +426,7 @@ export default function Page() {
                       <div className="cell-user">
                         <img
                           className="thumb"
-                          src="/assets/img/produk/set-zahwa.svg"
+                          src="/assets/img/produk/set-zahwa.webp"
                           alt="Set Zahwa"
                           loading="lazy"
                           width="400"
@@ -450,7 +450,7 @@ export default function Page() {
                         <div className="progress__bar" style={{ width: '58.666666666666664%' }} />
                       </div>
                     </td>
-                    <td className="t-right num semibold">Rp 28,1 jt</td>
+                    <td className="t-right num semibold" data-owner-only="">Rp 28,1 jt</td>
                     <td>
                       <button data-act="session-row" className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
                         <svg
@@ -475,7 +475,7 @@ export default function Page() {
                       <div className="cell-user">
                         <img
                           className="thumb"
-                          src="/assets/img/produk/pashmina-voal.svg"
+                          src="/assets/img/produk/pashmina-voal.webp"
                           alt="Pashmina Voal"
                           loading="lazy"
                           width="400"
@@ -499,7 +499,7 @@ export default function Page() {
                         <div className="progress__bar" style={{ width: '24%' }} />
                       </div>
                     </td>
-                    <td className="t-right num semibold">Rp 3,7 jt</td>
+                    <td className="t-right num semibold" data-owner-only="">Rp 3,7 jt</td>
                     <td>
                       <button data-act="session-row" className="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Opsi">
                         <svg

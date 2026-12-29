@@ -9,9 +9,8 @@ export default function NotFound() {
           className="container stack gap-5"
           style={{ alignItems: 'center', textAlign: 'center', minHeight: '52vh', justifyContent: 'center' }}
         >
-          <span className="display" style={{ fontSize: 'clamp(96px,16vw,160px)' }}>
-            4<span style={{ color: 'var(--c-gold)' }}>0</span>4
-          </span>
+          <img src="/assets/img/3d/empty.webp" alt="" width="600" height="600" style={{ width: 'min(320px, 70vw)' }} />
+          <span className="eyebrow">Kode 404</span>
           <h1 className="h1">Halaman ini lagi pre order, belum ready</h1>
           <p className="lead" style={{ maxWidth: '540px' }}>
             Link yang kamu buka mungkin sudah berubah atau sesi PO-nya sudah ditutup.

@@ -9,26 +9,27 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 table { border-collapse: collapse; width: 100%; }
-:focus-visible { outline: 3px solid var(--c-gold); outline-offset: 2px; border-radius: 4px; }
-::selection { background: var(--c-yellow); color: var(--c-navy); }
+:focus-visible { outline: 3px solid var(--c-blue-400); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--c-blue-200); color: var(--c-ink); }
 .ic { width: 20px; height: 20px; flex: none; }
 .ic-sm { width: 16px; height: 16px; } .ic-lg { width: 24px; height: 24px; }
 
 /* Tipografi */
-.display, h1, h2, h3, .h1, .h2, .h3 { font-family: var(--font-display); letter-spacing: -.025em; font-weight: 700; line-height: 1.1; }
-.display { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.06; }
+.display, h1, h2, h3, .h1, .h2, .h3 { font-family: var(--font-display); letter-spacing: -.03em; font-weight: 600; line-height: 1.12; text-wrap: balance; }
+.display { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.06; }
 h1, .h1 { font-size: clamp(28px, 3.4vw, 40px); }
 h2, .h2 { font-size: clamp(24px, 2.6vw, 32px); }
 h3, .h3 { font-size: 20px; line-height: 1.25; }
 h4, .h4 { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.lead, p { text-wrap: pretty; }
 .lead { font-size: clamp(16px, 1.4vw, 18px); color: var(--text-muted); line-height: 1.65; }
-.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c-amber); }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--c-blue-600); }
 .small { font-size: 13px; } .xs { font-size: 12px; }
 .muted { color: var(--text-muted); } .subtle { color: var(--text-subtle); }
-.strong { font-weight: 700; } .semibold { font-weight: 600; }
+.strong { font-weight: 600; } .semibold { font-weight: 600; }
 .num { font-variant-numeric: tabular-nums; }
 .mono { font-family: var(--font-mono); }
-.mark { background: var(--c-yellow); border-radius: 14px; padding: 0 .3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mark { color: var(--primary); }
 .t-success { color: var(--success); } .t-warning { color: var(--warning); } .t-danger { color: var(--danger); } .t-info { color: var(--info); }
 .t-right { text-align: right; } .t-center { text-align: center; }
 .nowrap { white-space: nowrap; }

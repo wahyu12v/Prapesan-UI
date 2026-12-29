@@ -11,7 +11,7 @@ export const PRODUCTS: Product[] = [
   { name: 'Gamis Kaila Linen', img: 'gamis-kaila', price: 259000, meta: '4 warna × 4 ukuran' },
   { name: 'Khimar Aisyah Jersey', img: 'khimar-aisyah', price: 89000, meta: '8 warna · all size' },
 ];
-export const productImg = (p: Product) => `/assets/img/produk/${p.img}.svg`;
+export const productImg = (p: Product) => `/assets/img/produk/${p.img}.webp`;
 
 export type Level = { name: string; cut: number; min: number; mitra: number };
 export const DEFAULT_LEVELS: Level[] = [

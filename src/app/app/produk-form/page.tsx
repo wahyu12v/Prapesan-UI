@@ -541,7 +541,7 @@ export default function Page() {
             <div className="card__body stack gap-3">
               <img
                 style={{ borderRadius: '12px' }}
-                src="/assets/img/produk/gamis-alesha.svg"
+                src="/assets/img/produk/gamis-alesha.webp"
                 alt="Foto utama Gamis Alesha"
                 loading="lazy"
                 width="400"
@@ -550,7 +550,7 @@ export default function Page() {
               <div className="grid grid-4 keep-2" style={{ gap: '8px' }}>
                 <img
                   style={{ borderRadius: '10px' }}
-                  src="/assets/img/produk/gamis-alesha.svg"
+                  src="/assets/img/produk/gamis-alesha.webp"
                   alt=""
                   loading="lazy"
                   width="400"
@@ -558,7 +558,7 @@ export default function Page() {
                 />
                 <img
                   style={{ borderRadius: '10px' }}
-                  src="/assets/img/produk/gamis-raya.svg"
+                  src="/assets/img/produk/gamis-raya.webp"
                   alt=""
                   loading="lazy"
                   width="400"
@@ -566,7 +566,7 @@ export default function Page() {
                 />
                 <img
                   style={{ borderRadius: '10px' }}
-                  src="/assets/img/produk/gamis-kaila.svg"
+                  src="/assets/img/produk/gamis-kaila.webp"
                   alt=""
                   loading="lazy"
                   width="400"

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from '@/components/Logo';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Onboarding · Undang mitra' };
@@ -8,21 +9,7 @@ export default function Page() {
     <>
       <div className="onboard">
         <header className="onboard__top">
-          <Link className="logo" href="/" aria-label="Prapesan, ke beranda">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <rect width="32" height="32" rx="9" fill="#14213D" />
-              <path
-                d="M11 25V9h6.2a5 5 0 0 1 0 10H11"
-                fill="none"
-                stroke="#F7F3EA"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="22.5" cy="23.5" r="3.4" fill="#F2B705" />
-            </svg>
-            <span>prapesan</span>
-          </Link>
+          <Logo />
           <div className="row gap-3 hide-mobile">
             <span className="small muted">Langkah 4 dari 4</span>
             <div style={{ width: '160px' }}>
@@ -200,7 +187,7 @@ export default function Page() {
                 style={{ padding: '20px', alignItems: 'center', width: '220px' }}
               >
                 <svg className="qr" viewBox="0 0 29 29" role="img" aria-label="Kode QR link gabung">
-                  <g fill="#14213D">
+                  <g fill="#24384D">
                     <rect x="9" y="0" width="1" height="1" />
                     <rect x="15" y="0" width="1" height="1" />
                     <rect x="16" y="0" width="1" height="1" />
@@ -477,14 +464,14 @@ export default function Page() {
                     <rect x="22" y="28" width="1" height="1" />
                     <rect x="23" y="28" width="1" height="1" />
                     <rect x="25" y="28" width="1" height="1" />
-                    <rect x="0.5" y="0.5" width="6" height="6" fill="none" stroke="#14213D" />
+                    <rect x="0.5" y="0.5" width="6" height="6" fill="none" stroke="#24384D" />
                     <rect x="2" y="2" width="3" height="3" />
-                    <rect x="22.5" y="0.5" width="6" height="6" fill="none" stroke="#14213D" />
+                    <rect x="22.5" y="0.5" width="6" height="6" fill="none" stroke="#24384D" />
                     <rect x="24" y="2" width="3" height="3" />
-                    <rect x="0.5" y="22.5" width="6" height="6" fill="none" stroke="#14213D" />
+                    <rect x="0.5" y="22.5" width="6" height="6" fill="none" stroke="#24384D" />
                     <rect x="2" y="24" width="3" height="3" />
                   </g>
-                  <rect x="12" y="12" width="5" height="5" rx="1" fill="#FDE68A" stroke="#14213D" strokeWidth=".4" />
+                  <rect x="12" y="12" width="5" height="5" rx="1" fill="#CFE0FF" stroke="#24384D" strokeWidth=".4" />
                 </svg>
                 <span className="small semibold">Scan untuk gabung</span>
                 <button data-act="poster-qr" className="btn btn--secondary btn--sm" type="button">

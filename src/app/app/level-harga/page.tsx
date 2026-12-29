@@ -232,7 +232,7 @@ export default function Page() {
             </div>
             <div
               className="row between card card--flat"
-              style={{ padding: '12px 14px', background: 'var(--c-yellow-soft)', borderColor: '#F5D565' }}
+              style={{ padding: '12px 14px', background: 'var(--c-blue-50)', borderColor: '#B7D0FF' }}
             >
               <span className="small semibold">Reseller</span>
               <span className="price num">Rp 215.000</span>
