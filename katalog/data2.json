@@ -1,0 +1,32 @@
+[
+ {
+  "name": "Yume - Aplikasi Belajar Bahasa Jepang & Simulasi SSW",
+  "type": "system",
+  "category": "information_system",
+  "summary": "Aplikasi belajar bahasa Jepang dari kana sampai N3: hafalan kanji dan kotoba dengan jadwal ulang otomatis, 515 materi pelajaran, latihan menulis kanji, bacaan, dan simulasi ujian SSW Pengolahan Makanan, JFT-Basic, dan JLPT. Bisa dipasang di HP.",
+  "description": "Yume adalah aplikasi web untuk belajar bahasa Jepang setiap hari, cocok untuk pelajar mandiri, LPK, atau lembaga pelatihan yang menyiapkan siswanya bekerja ke Jepang. Halaman depannya langsung menampilkan kartu yang perlu dihafal hari ini, target jawaban harian, dan jadwal ujian.\n\nHafalan memakai jadwal ulang otomatis (SRS): kartu yang salah cepat muncul lagi, kartu yang sudah hafal makin jarang. Materinya mencakup 1.793 kata kanji, 4.095 kotoba, 208 kana, 515 materi pelajaran, latihan menulis 911 kanji, 86 bacaan, 175 susun kalimat, dan 70 ungkapan gaul.\n\nSimulasi ujian tersedia untuk SSW Pengolahan Makanan (6 paket, masing-masing 40 soal dalam 70 menit), JFT-Basic, JLPT N4, dan JLPT N3. Soalnya soal latihan, bukan soal ujian resmi. Progres tersimpan di perangkat, dan akun untuk sinkronisasi bisa diaktifkan dengan proyek Supabase milik pembeli.",
+  "features_text": "Hafalan kanji dan kotoba dengan jadwal ulang otomatis (SRS) dan kartu balik\nSimulasi SSW Pengolahan Makanan, JFT-Basic, JLPT N4, dan N3 dengan timer\n515 materi pelajaran dan peta belajar dari kana sampai N3\nLatihan menulis kanji sesuai urutan goresan\n86 bacaan dan 175 latihan susun kalimat\nTarget harian, kalender belajar, statistik, dan daftar yang sering salah\nBisa dipasang di HP dan dibuka tanpa internet",
+  "deliverables_text": "Source code lengkap React, Vite, dan TypeScript\nMateri dan bank soal dalam format JSON yang mudah diubah\nSkrip database Supabase untuk akun dan sinkronisasi\nPanduan mengganti merek dan memasang di Vercel",
+  "tech_stack_text": "React\nTypeScript\nVite\nPWA\nSupabase",
+  "demo_url": "https://yume-jepang.vercel.app",
+  "price": "950000",
+  "price_note": "Lisensi penuh, bebas dikembangkan",
+  "revision_limit": "2",
+  "sort_order": "25"
+ },
+ {
+  "name": "Sakuhari - Aplikasi Keuangan Pribadi & Agenda Harian",
+  "type": "system",
+  "category": "information_system",
+  "summary": "Aplikasi pencatat uang, tagihan, utang piutang, tugas, kebiasaan, dan jurnal dalam satu beranda. Transaksi cukup ditulis satu kalimat, misalnya \"25rb makan gopay\". Demo bisa dicoba tanpa akun.",
+  "description": "Sakuhari adalah aplikasi web untuk mengatur keuangan pribadi dan kegiatan harian di satu tempat. Beranda menampilkan saldo semua dompet, uang masuk dan keluar bulan ini, tagihan yang belum dibayar, utang piutang, serta kemajuan rutinitas dan target dana.\n\nMencatat cukup dengan satu kalimat. Tulisan seperti \"25rb makan gopay\" atau \"tagihan indihome 365rb tgl 26\" dikenali jenis, jumlah, dompet, dan tanggalnya, lalu hasilnya diperiksa dulu sebelum disimpan. Ada juga anggaran, target dana, proyeksi saldo, daftar belanja, kesehatan harian, jurnal, dan arsip dokumen.\n\nAplikasi sudah memiliki halaman depan, halaman harga, pendaftaran akun, serta pembagian paket Gratis dan Plus, sehingga bisa dikembangkan menjadi layanan berlangganan. Pembayaran paket Plus belum terhubung ke penyedia pembayaran. Pengingat dan notifikasi perlu diaktifkan dengan kunci milik pembeli.",
+  "features_text": "Catat transaksi, tagihan, dan tugas dengan satu kalimat\nBanyak dompet, transaksi, anggaran, target dana, dan proyeksi saldo\nTagihan rutin, langganan, utang piutang, dan pembagian biaya\nAgenda, tugas, kebiasaan, kesehatan harian, dan jurnal\nGrafik arus kas dan analisis keuangan\nPembagian paket Gratis dan Plus dengan masa coba\nTema terang dan gelap, bisa dipasang di HP dan dipakai tanpa internet",
+  "deliverables_text": "Source code lengkap Next.js dan TypeScript\nSkrip database Supabase dengan pemisahan data antar akun\nHalaman demo dengan data contoh\nPanduan menyambungkan Supabase dan memasang di Vercel",
+  "tech_stack_text": "Next.js\nReact\nTypeScript\nSupabase\nPWA",
+  "demo_url": "https://sakuhari.vercel.app",
+  "price": "1500000",
+  "price_note": "Lisensi penuh (pembayaran paket Plus belum terhubung)",
+  "revision_limit": "2",
+  "sort_order": "26"
+ }
+]

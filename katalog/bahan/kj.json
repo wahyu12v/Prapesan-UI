@@ -1,0 +1,8 @@
+{"font": "'Plus Jakarta Sans', system-ui, sans-serif",
+ "head": "<link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap' rel='stylesheet'>",
+ "pill": {"bg": "#1c2a30", "fg": "#eef3f5", "style": "border:1px solid #2f4048", "html": "<span style='width:7px;height:7px;border-radius:50%;background:#7cd22a'></span>Tebak Arti"},
+ "slots": {
+  "L": {"img": "kj-c-soal.png", "bg": "#131f24"},
+  "R": {"img": "kj-c-baca.png", "bg": "#131e23"},
+  "B": {"img": "kj-c-n5.png", "bg": "#131f24"}
+ }}

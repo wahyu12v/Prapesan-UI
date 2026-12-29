@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:400 13px/1.45 Inter,sans-serif;color:#1f2937;background:#f3f5f9}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,#1b2430,#141b24);color:#c9d3df;padding:18px 14px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;padding:4px 8px 20px}
+.brand svg{width:26px}
+.grp{font-size:10.5px;letter-spacing:.06em;color:#7d8a99;margin:16px 10px 6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#c9d3df;text-decoration:none;font-weight:500}
+.nav a.on{background:#2b3644;color:#fff}
+.nav i{width:16px;height:16px;border:2px solid currentColor;border-radius:4px;opacity:.8}
+.main{display:flex;flex-direction:column}
+.top{height:60px;background:#fff;border-bottom:1px solid #e6eaf0;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.crumb{font-weight:600;font-size:15px}.crumb small{color:#8a94a3;font-weight:400;margin-left:8px}
+.user{display:flex;align-items:center;gap:10px}.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f6a,#a6f)}
+.user b{display:block;font-size:13px}.user span{font-size:11.5px;color:#8a94a3}
+.live{display:inline-flex;align-items:center;gap:6px;background:#e8f8ef;color:#16834a;font-weight:600;padding:5px 10px;border-radius:999px;margin-right:16px;font-size:12px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
+.body{padding:22px 24px;display:grid;gap:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.st{border-radius:12px;padding:16px 18px;color:#fff;position:relative;overflow:hidden}
+.st b{display:block;font-size:28px;font-weight:800;margin-top:4px}.st span{font-weight:500;opacity:.9}
+.st small{display:block;margin-top:8px;opacity:.85;font-size:11.5px}
+.st .bar{height:4px;border-radius:9px;background:rgba(255,255,255,.3);margin-top:10px}.st .bar i{display:block;height:100%;border-radius:9px;background:#fff}
+.s1{background:linear-gradient(135deg,#7c3aed,#a855f7)}.s2{background:linear-gradient(135deg,#ef4444,#f97316)}.s3{background:linear-gradient(135deg,#10b981,#84cc16)}.s4{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+.row{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.card{background:#fff;border:1px solid #e6eaf0;border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 12px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{font-weight:500;color:#8a94a3;font-size:12px}
+.chart{display:flex;align-items:flex-end;gap:14px;height:250px;padding-top:6px;border-bottom:1px solid #eef1f5}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart .b{width:100%;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
+.chart .b span{display:block;width:100%;flex:none}.chart .h{background:#7c3aed}.chart .t{background:#f97316}
+.xl{display:flex;gap:14px;margin-top:6px}.xl span{flex:1;text-align:center;color:#8a94a3;font-size:11.5px}
+.lg{display:flex;gap:16px;font-size:12px;color:#6b7280;margin-top:10px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;color:#8a94a3;font-weight:600;padding:8px 6px;border-bottom:1px solid #eef1f5}
+td{padding:9px 6px;border-bottom:1px solid #f1f3f7;font-size:12.5px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.ok{background:#e8f8ef;color:#16834a}.late{background:#fff4e5;color:#c26a00}
+.nm{display:flex;align-items:center;gap:8px}.nm i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.grid3{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.qr{width:34px;height:34px}
+.btn{background:#7c3aed;color:#fff;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:600}
+.btn2{background:#0ea5e9;color:#fff;border-radius:7px;padding:6px 12px;font-size:12px;font-weight:600}
+</style></head><body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 26 26"><path d="M3 22L13 4l10 18H3z" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="10" y="14" width="6" height="6" fill="#a855f7"/></svg>CC5_Presensi</div>
+  <nav class="nav">
+    <a class="on" href="#"><i></i>Dashboard</a>
+    <div class="grp">MANAJEMEN</div>
+    <a href="#"><i></i>Manajemen Peserta</a><a href="#"><i></i>Kegiatan</a>
+    <div class="grp">ABSENSI</div>
+    <a href="#"><i></i>QR Code Scanner</a><a href="#"><i></i>Data Kehadiran</a><a href="#"><i></i>Rekap & Laporan</a>
+  </nav>
+</aside>
+<div class="main">
+  <div class="top"><div class="crumb">Dashboard<small>Senin, 14 Desember 2026</small></div><div class="user"><span class="live">Pemindaian aktif</span><div class="av"></div><div><b>Administrator</b><span>Admin presensi</span></div></div></div>
+  <div class="body">
+    <div class="stats">
+      <div class="st s1"><span>Total Peserta</span><b>248</b><small>12 peserta baru bulan ini</small><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="st s2"><span>Terlambat</span><b>18</b><small>7,3% dari peserta</small><div class="bar"><i style="width:22%"></i></div></div>
+      <div class="st s3"><span>Total Hadir</span><b>212</b><small>85,5% kehadiran hari ini</small><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="st s4"><span>Belum Hadir</span><b>36</b><small>Sesi ditutup pukul 09.00</small><div class="bar"><i style="width:15%"></i></div></div>
+    </div>
+    <div class="row">
+      <div class="card"><h3>Kehadiran 7 hari terakhir<small>Senin, 7 sampai 14 Des</small></h3>
+        <div class="chart" id="chart"></div><div class="xl" id="xl"></div>
+        <div class="lg"><span><i style="background:#7c3aed"></i>Tepat waktu</span><span><i style="background:#f97316"></i>Terlambat</span></div>
+      </div>
+      <div class="card"><h3>Scan terbaru<small>diperbarui otomatis</small></h3>
+        <table><thead><tr><th>Nama</th><th>Jam</th><th>Status</th></tr></thead><tbody id="scan"></tbody></table>
+      </div>
+    </div>
+    <div class="row" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="card"><h3>Kehadiran per divisi<small>hari ini</small></h3><div id="div"></div></div>
+      <div class="card"><h3>Kegiatan hari ini<small>3 sesi</small></h3>
+        <div style="display:grid;gap:10px">
+          <div style="display:flex;justify-content:space-between"><span><b style="font-weight:600">Apel pagi</b><br><span style="color:#8a94a3">07.30 sampai 08.00</span></span><span class="badge ok" style="align-self:center">Selesai</span></div>
+          <div style="display:flex;justify-content:space-between"><span><b style="font-weight:600">Rapat koordinasi</b><br><span style="color:#8a94a3">10.00 sampai 11.30</span></span><span class="badge" style="background:#ede9fe;color:#6d28d9;align-self:center">Berlangsung</span></div>
+          <div style="display:flex;justify-content:space-between"><span><b style="font-weight:600">Pelatihan K3</b><br><span style="color:#8a94a3">13.00 sampai 15.00</span></span><span class="badge" style="background:#f1f5f9;color:#475569;align-self:center">Terjadwal</span></div>
+        </div></div>
+      <div class="card"><h3>Laporan<small>Desember 2026</small></h3>
+        <div style="display:grid;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span>Rekap harian</span><span class="btn">Unduh Excel</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span>Rekap bulanan</span><span class="btn2">Unduh PDF</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span>Peserta terlambat</span><span class="btn" style="background:#f97316">Lihat 18</span></div>
+        </div></div>
+    </div>
+  </div>
+</div></div>
+<script>
+const days=['Sen','Sel','Rab','Kam','Jum','Sab','Sen'],h=[198,205,190,214,201,120,194],t=[22,14,28,10,19,8,18];
+document.getElementById('chart').innerHTML=h.map((v,i)=>`<div><div class="b" style="height:${(v+t[i])/240*230}px;flex:none"><span class="h" style="height:${v/(v+t[i])*100}%"></span><span class="t" style="height:${t[i]/(v+t[i])*100}%"></span></div></div>`).join('');
+document.getElementById('xl').innerHTML=days.map(d=>`<span>${d}</span>`).join('');
+const C=['#7c3aed','#ef4444','#10b981','#0ea5e9','#f59e0b','#ec4899','#6366f1'];
+const S=[['Rina Kartika','07.58','ok'],['Dimas Pratama','07.56','ok'],['Sari Wulandari','07.55','ok'],['Bagus Santoso','08.12','late'],['Nur Aisyah','07.51','ok'],['Fajar Nugroho','08.05','late'],['Lestari Putri','07.49','ok']];
+document.getElementById('scan').innerHTML=S.map(([n,j,s],i)=>`<tr><td><span class="nm"><i style="background:${C[i]}">${n.split(' ').map(x=>x[0]).join('')}</i>${n}</span></td><td>${j}</td><td><span class="badge ${s}">${s==='ok'?'Tepat waktu':'Terlambat'}</span></td></tr>`).join('');
+const D=[['Keuangan',92],['IT',88],['HRD',95],['Operasional',79],['Pemasaran',83]];
+document.getElementById('div').innerHTML=D.map(([n,v])=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>${n}</span><b style="font-weight:600">${v}%</b></div><div style="height:6px;background:#eef1f5;border-radius:9px;margin-top:4px"><div style="width:${v}%;height:100%;border-radius:9px;background:linear-gradient(90deg,#7c3aed,#0ea5e9)"></div></div></div>`).join('');
+</script></body></html>
