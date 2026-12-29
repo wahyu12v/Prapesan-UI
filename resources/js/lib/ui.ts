@@ -85,5 +85,5 @@ export function confetti() {
   setTimeout(() => box.remove(), 4000);
 }
 
-/** Beri tahu lapisan gerak (Lenis) agar menahan/melepas scroll halaman. */
-export const lockScroll = (lock: boolean) => document.dispatchEvent(new CustomEvent('prapesan:lock', { detail: lock }));
+/** Tahan/lepas scroll halaman selama menu terbuka. */
+export const lockScroll = (lock: boolean) => { document.documentElement.style.overflow = lock ? 'hidden' : ''; };

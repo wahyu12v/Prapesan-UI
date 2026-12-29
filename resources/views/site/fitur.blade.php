@@ -2,7 +2,6 @@
     <section class="hero" style="padding-block:24px 40px">
         <div class="container lp-split">
             <div class="stack gap-5">
-                <span class="eyebrow">Fitur lengkap</span>
                 <h1 class="display">Semua yang dibutuhkan UMKM untuk jualan PO</h1>
                 <p class="lead">Dirancang dari alur PO yang biasa dijalankan lewat chat dan spreadsheet, lalu dibuat otomatis.</p>
             </div>
@@ -61,7 +60,6 @@
     <section class="section section--alt">
         <div class="container grid grid-2" style="gap:56px;align-items:center">
             <div class="stack gap-5">
-                <span class="eyebrow">Harga per level</span>
                 <h2 class="h1">Harga beda per level, tanpa salah hitung</h2>
                 <p class="lead">Isi harga eceran, sisanya dihitung dari aturan potongan. Mau beda untuk satu reseller tertentu? Pakai harga khusus.</p>
                 <ul class="feature-list">
@@ -147,7 +145,6 @@
                 </div>
             </div>
             <div class="stack gap-5">
-                <span class="eyebrow">Tagihan otomatis</span>
                 <h2 class="h1">DP masuk, status lunas sendiri</h2>
                 <p class="lead">Reseller bayar lewat VA atau QRIS. Kamu tidak perlu cek mutasi bank atau minta bukti transfer lagi.</p>
                 <ul class="feature-list">

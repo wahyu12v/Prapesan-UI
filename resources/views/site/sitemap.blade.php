@@ -11,7 +11,6 @@
     </header>
     <main class="container" style="padding-bottom:80px">
         <div class="section-head section-head--left" style="padding-top:48px;margin-bottom:8px">
-            <span class="eyebrow">Sitemap</span>
             <h1 class="display">Semua halaman</h1>
             <p class="lead">46 halaman statis. Klik untuk membuka; setiap halaman responsif desktop dan HP.</p>
         </div>

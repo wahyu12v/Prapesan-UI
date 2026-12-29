@@ -53,9 +53,9 @@
                         </button>
                     </div>
                 </div>
-                <details class="faq" style="gap:0">
+                <details class="faq w-full">
                     <summary>Cara bayar lewat m-BCA <x-icon name="plus" /></summary>
-                    <ol class="small muted" style="padding:0 20px 16px 36px;display:grid;gap:6px">
+                    <ol class="small muted" style="padding:0 0 20px 18px;display:grid;gap:6px">
                         <li>Buka m-BCA, pilih m-Transfer → BCA Virtual Account.</li>
                         <li>Masukkan nomor VA di atas.</li>
                         <li>Periksa nama <b>{{ $storeName }}</b> dan nominal, lalu masukkan PIN.</li>

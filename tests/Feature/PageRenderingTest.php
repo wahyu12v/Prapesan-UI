@@ -45,6 +45,18 @@ class PageRenderingTest extends TestCase
         $this->get(route('app.partners.show', Partner::query()->where('name', 'Nisa Collection')->sole()))->assertOk()->assertSee('Nisa Collection');
     }
 
+    public function test_account_links_live_in_the_sidebar(): void
+    {
+        $this->actingAs($this->owner())->get(route('app.team'))
+            ->assertSeeInOrder(['class="sidebar"', 'Profil &amp; pengaturan', 'Tim &amp; akses', 'Langganan', 'Lihat toko', 'Bantuan', route('logout'), 'Keluar', 'class="topbar"'], false);
+
+        $this->actingAs(User::factory()->role(Role::Warehouse)->create())->get(route('app.rekap'))
+            ->assertOk()
+            ->assertSee('Keluar')
+            ->assertDontSee('Tim & akses')
+            ->assertDontSee('Langganan');
+    }
+
     public function test_order_detail_renders_for_every_status(): void
     {
         $this->actingAs($this->owner());

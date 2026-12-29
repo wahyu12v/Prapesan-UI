@@ -1,5 +1,5 @@
 // Dashboard owner: grafik tumbuh, progres terisi, angka berjalan, dan "pill" navigasi sidebar yang meluncur.
-import { $, $$, countUp, gsap, M } from './core';
+import { $, $$, countUp, gsap, M, softEntry } from './core';
 
 function data() {
   const tl = gsap.timeline({ delay: 0.25 });
@@ -55,5 +55,5 @@ export { navPill };
 
 export function dashboard() {
   navPill();
-  data();
+  if (!softEntry()) data();
 }

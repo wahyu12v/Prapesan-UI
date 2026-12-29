@@ -60,6 +60,7 @@
   /* Jarak & ukuran */
   --sidebar-w: 280px;
   --topbar-h: 64px;
+  --appbar-h: calc(66px + env(safe-area-inset-bottom, 0px));
   --container: 1240px;
 
   /* Gerak */

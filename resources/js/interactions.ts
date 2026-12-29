@@ -31,7 +31,6 @@ function bindDocument() {
       if (target.closest('.mobile-menu a')) {
         $('.mobile-menu')?.classList.remove('is-open');
         $('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
         lockScroll(false);
       }
       const cp = target.closest<HTMLElement>('[data-copy]');
@@ -65,6 +64,13 @@ function bindDocument() {
 
 }
 
+/** Halaman harga: tukar tampilan harga paket dan kalkulator antara bulanan dan tahunan. */
+function setBilling(yearly: boolean) {
+    $$('[data-price-monthly]').forEach((el) => { el.textContent = (yearly ? el.dataset.priceYearly : el.dataset.priceMonthly)!; });
+    $$('[data-yearly-only]').forEach((el) => { el.hidden = !yearly; });
+    $$('[data-calc]').forEach((c) => { c.toggleAttribute('data-yearly', yearly); c.dispatchEvent(new Event('prapesan:billing')); });
+}
+
 /** Pengikatan per elemen. Dijalankan lagi untuk bagian halaman yang baru ditukar isinya. */
 function bindWithin(root: ParentNode) {
     $$<HTMLDialogElement>('dialog', root).forEach((d) => d.addEventListener('cancel', (e) => { e.preventDefault(); closeDialog(d); }));
@@ -72,18 +78,22 @@ function bindWithin(root: ParentNode) {
     // Tabs
     $$('[data-tabs]', root).forEach((group) => {
       const tabs = $$('[role="tab"]', group);
-      const select = (t: HTMLElement) => tabs.forEach((x) => {
-        const sel = x === t;
-        x.setAttribute('aria-selected', String(sel));
-        x.tabIndex = sel ? 0 : -1;
-        const p = document.getElementById(x.getAttribute('aria-controls') || '');
-        if (p) p.hidden = !sel;
-      });
+      const select = (t: HTMLElement) => {
+        tabs.forEach((x) => {
+          const sel = x === t;
+          x.setAttribute('aria-selected', String(sel));
+          x.tabIndex = sel ? 0 : -1;
+          const p = document.getElementById(x.getAttribute('aria-controls') || '');
+          if (p) p.hidden = !sel;
+        });
+        if (group.hasAttribute('data-billing')) setBilling(t.dataset.value === 'yearly');
+      };
       tabs.forEach((t, i) => {
         t.addEventListener('click', (e) => { e.preventDefault(); select(t); });
         t.addEventListener('keydown', (e) => {
-          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-          if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n); }
+          const upright = t.parentElement!.getAttribute('aria-orientation') === 'vertical';
+          const d = e.key === (upright ? 'ArrowDown' : 'ArrowRight') ? 1 : e.key === (upright ? 'ArrowUp' : 'ArrowLeft') ? -1 : 0;
+          if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n); }
         });
       });
     });
@@ -198,13 +208,16 @@ function bindWithin(root: ParentNode) {
       const out = $('[data-calc-omzet]', c)!, fee = $('[data-calc-fee]', c)!, pct = $('[data-calc-pct]', c)!;
       const upd = () => {
         const omzet = +r.value * 1e6;
-        const usaha = Math.min(249000 + omzet * 0.003, 749000);
+        // Bayar tahunan: biaya tetap 10 bulan untuk 12 bulan, jadi hemat 2/12 biaya tetap tiap bulan
+        const saving = c.hasAttribute('data-yearly') ? (249000 * 2) / 12 : 0;
+        const usaha = Math.min(249000 + omzet * 0.003, 749000) - saving;
         out.textContent = rp(omzet);
         fee.textContent = rp(usaha) + ' / bulan';
         pct.textContent = '≈ ' + ((usaha / omzet) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '% dari omzet · paket Mulai: ' + rp(Math.min(omzet * 0.01, 99000));
         r.style.background = `linear-gradient(90deg, #fff ${((+r.value - +r.min) / (+r.max - +r.min)) * 100}%, rgba(255,255,255,.2) 0)`;
       };
       r.addEventListener('input', upd);
+      c.addEventListener('prapesan:billing', upd);
       upd();
     });
 
@@ -274,14 +287,47 @@ function commandPalette(cmdk: HTMLDialogElement) {
   });
 }
 
+/** Layar pendek: gulir daftar menu sidebar sampai menu yang sedang dibuka terlihat. */
+function showActiveNav() {
+  const nav = $('.sidebar__nav'), item = nav && $('[aria-current="page"]', nav);
+  if (!nav || !item) return;
+  const hidden = item.getBoundingClientRect().bottom - nav.getBoundingClientRect().bottom + 32;
+  if (hidden > 0) nav.scrollTop += hidden;
+}
+
+/** Garis kemajuan saat halaman lain sedang dimuat, dari mana pun asalnya: tautan, formulir, atau skrip. */
+function navProgress() {
+  const nav = (window as unknown as { navigation?: EventTarget }).navigation;
+  if (!nav) return;
+  const bar = document.body.appendChild(document.createElement('span'));
+  bar.className = 'nav-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  let timer: ReturnType<typeof setTimeout>;
+  const stop = () => { clearTimeout(timer); bar.classList.remove('is-on'); };
+  nav.addEventListener('navigate', (e) => {
+    const event = e as Event & { hashChange: boolean; downloadRequest: string | null; destination: { sameDocument: boolean } };
+    if (event.hashChange || event.downloadRequest !== null || event.destination.sameDocument) return;
+    bar.classList.add('is-on');
+    clearTimeout(timer);
+    timer = setTimeout(stop, 8000); // unduhan file tidak pernah berpindah halaman
+  });
+  nav.addEventListener('navigateerror', stop);
+  window.addEventListener('pageshow', stop);
+}
+
 export function startInteractions() {
+  navProgress();
   bindDocument();
   bindWithin(document);
   document.addEventListener('change', (e) => {
     const select = (e.target as Element).closest<HTMLSelectElement>('select[data-go]');
     if (select) location.assign(select.value);
   });
-  document.addEventListener('prapesan:swap', (e) => bindWithin((e as CustomEvent<HTMLElement>).detail));
+  document.addEventListener('prapesan:swap', (e) => {
+    const part = (e as CustomEvent<HTMLElement>).detail;
+    bindWithin(part);
+    if (part.dataset.part === 'sidebar') showActiveNav();
+  });
 
     // Menu HP & sidebar dashboard
     $$('[data-menu-toggle]').forEach((b) => b.addEventListener('click', () => {
@@ -289,12 +335,19 @@ export function startInteractions() {
       const open = !m.classList.contains('is-open');
       m.classList.toggle('is-open', open);
       b.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
       lockScroll(open);
     }));
     const sb = $('.sidebar'), bd = $('.sidebar-backdrop');
-    const setSidebar = (open: boolean) => { sb?.classList.toggle('is-open', open); bd?.classList.toggle('is-open', open); };
-    $$('[data-sidebar-toggle]').forEach((b) => b.addEventListener('click', () => setSidebar(!sb?.classList.contains('is-open'))));
+    showActiveNav();
+    const setSidebar = (open: boolean) => {
+      [sb, bd].forEach((el) => el?.classList.toggle('is-open', open));
+      $$('[data-sidebar-toggle]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+      lockScroll(open);
+      if (open) showActiveNav();
+    };
+    // Didelegasikan: isi bilah bawah bisa ditukar dari server
+    document.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-sidebar-toggle]')) setSidebar(!sb?.classList.contains('is-open')); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sb?.classList.contains('is-open')) setSidebar(false); });
     bd?.addEventListener('click', () => setSidebar(false));
 
   const cmdk = document.getElementById('cmdk') as HTMLDialogElement | null;

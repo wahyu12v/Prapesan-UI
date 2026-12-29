@@ -78,4 +78,4 @@ html[data-role="Admin"] .app .layout-aside:has(> [data-owner-only]) { grid-templ
 /* Monitor lebar: dashboard berada di tengah, bukan menempel di kiri. */
 @media (min-width: 1680px) { .app { max-width: 1640px; margin-inline: auto; } }
 
-.user-btn, .kv > :last-child { white-space: nowrap; }
+.kv > :last-child { white-space: nowrap; }

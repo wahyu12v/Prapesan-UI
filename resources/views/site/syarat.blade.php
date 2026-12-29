@@ -2,7 +2,6 @@
     <section class="section section--tight">
         <div class="container">
             <div class="section-head section-head--left">
-                <span class="eyebrow">Legal</span>
                 <h1 class="display">Syarat layanan</h1>
                 <p class="lead">Ketentuan penggunaan Prapesan untuk owner usaha, tim, dan mitra yang memesan lewat sistem.</p>
                 <p class="small muted">Terakhir diperbarui 1 Maret 2027</p>

@@ -11,7 +11,7 @@ gsap.config({ nullTargetWarn: false });
 export const M = {
   enter: 0.9,
   enterFast: 0.6,
-  exit: 0.22,
+  exit: 0.14,
   stagger: 0.06,
   ease: 'expo.out',
   easeSoft: 'power3.out',
@@ -20,6 +20,8 @@ export const M = {
 } as const;
 
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Datang dari halaman lain di situs ini: browser sudah menganimasikan pergantiannya, isi tidak perlu masuk ulang. */
+export const softEntry = () => document.documentElement.classList.contains('soft');
 export const finePointer = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 export const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s);

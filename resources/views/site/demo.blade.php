@@ -2,7 +2,6 @@
     <section class="section">
         <div class="container grid grid-2" style="gap:56px;align-items:start">
             <div class="stack gap-6">
-                <span class="eyebrow">Jadwalkan demo</span>
                 <h1 class="display">Lihat Prapesan jalan dengan data usahamu</h1>
                 <p class="lead">Demo 30 menit lewat Google Meet. Kami siapkan contoh katalog sesuai jenis usahamu.</p>
                 <div class="row gap-4">

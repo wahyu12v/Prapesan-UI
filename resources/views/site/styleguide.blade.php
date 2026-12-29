@@ -423,9 +423,9 @@
             <div>
                 <h2 class="h2">Navigasi &amp; langkah</h2>
             </div>
-            <div class="segmented" role="tablist">
-                <button role="tab" aria-selected="true">Bulanan</button>
-                <button role="tab" aria-selected="false">Tahunan</button>
+            <div class="segmented" role="tablist" aria-label="Periode bayar" data-tabs>
+                <button role="tab" type="button" aria-selected="true">Bulanan</button>
+                <button role="tab" type="button" aria-selected="false" tabindex="-1">Tahunan</button>
             </div>
             <nav class="steps">
                 <span class="step is-done">

@@ -1,4 +1,4 @@
-// Transisi antar halaman: keluar singkat saat link diklik, lalu koreografi masuk per jenis halaman.
+// Transisi antar halaman: umpan balik saat link diklik, dan koreografi masuk pada kunjungan pertama.
 import { gsap, M, pageKind, stage, type PageKind } from './core';
 
 type Dir = 1 | -1; // 1 = maju (masuk dari kanan), -1 = kembali (masuk dari kiri)
@@ -8,47 +8,27 @@ let direction: Dir = sessionStorage.getItem(KEY) === '-1' ? -1 : 1;
 export const setDirection = (d: Dir) => { direction = d; sessionStorage.setItem(KEY, String(d)); };
 export const getDirection = () => direction;
 
+/** Browser mengganti halaman dengan transisi bawaan (lihat @view-transition di motion.css). */
+const crossFades = 'CSSViewTransitionRule' in window;
+
 const SKIP = '[data-open],[data-close],[data-toast],[data-copy],[data-loading],[data-act],[target],[download],.pager a';
 
-/** Tangkap klik link internal: mainkan animasi keluar, lalu pindah halaman. */
-export function interceptLinks(navigate: (href: string) => void, onLeave?: (a: HTMLAnchorElement) => void) {
-  let leaving = false;
-  const onClick = (e: MouseEvent) => {
+/** Umpan balik seketika saat link internal diklik. Perpindahannya sendiri tetap diurus browser. */
+export function watchLinks(onLeave?: (a: HTMLAnchorElement) => void) {
+  document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
     if (!a || a.matches(SKIP)) return;
     const url = new URL(a.href);
-    if (url.origin !== location.origin) return;
-    if (url.pathname === location.pathname) return; // hash di halaman sama → biar Lenis yang menggulir
-    e.preventDefault();
-    if (leaving) return;
-    leaving = true;
+    if (url.origin !== location.origin || url.pathname === location.pathname) return;
     setDirection(a.getAttribute('aria-label') === 'Kembali' ? -1 : 1);
     onLeave?.(a);
-    const s = stage();
-    const kind = pageKind();
-    const go = () => { leaving = false; navigate(url.pathname + url.search + url.hash); };
-    if (!s) return go();
-    // Batas aman: navigasi tetap jalan walau animasi terganggu
-    const safety = setTimeout(go, 400);
-    gsap.to(s, {
-      autoAlpha: 0,
-      ...(kind === 'store' ? { x: -24 * direction } : { y: -12 }),
-      duration: M.exit,
-      ease: M.easeExit,
-      overwrite: true,
-      onComplete: () => { clearTimeout(safety); go(); },
-    });
-  };
-  const onPop = () => setDirection(-1);
-  document.addEventListener('click', onClick);
-  window.addEventListener('popstate', onPop);
-  // Kembali lewat bfcache: halaman masih dalam keadaan "keluar", jadi tampilkan lagi
-  window.addEventListener('pageshow', (e) => {
-    if (!e.persisted) return;
-    leaving = false;
-    gsap.set(stage(), { autoAlpha: 1, x: 0, y: 0 });
+    // Browser tanpa transisi antarhalaman: isi memudar sambil halaman berikutnya dimuat
+    if (!crossFades) gsap.to(stage(), { autoAlpha: 0, duration: M.exit, ease: M.easeExit, overwrite: true });
   });
+  window.addEventListener('popstate', () => setDirection(-1));
+  // Kembali lewat bfcache: halaman masih dalam keadaan "keluar", jadi tampilkan lagi
+  window.addEventListener('pageshow', (e) => { if (e.persisted && !crossFades) gsap.set(stage(), { autoAlpha: 1, x: 0, y: 0 }); });
 }
 
 /** Blok-blok konten yang masuk berurutan. Grid dipecah menjadi kartunya. */

@@ -1,5 +1,5 @@
 // Website publik & dokumentasi: hero, reveal per section, marquee, parallax, magnetik, sorotan.
-import { $, $$, finePointer, gsap, M, ScrollTrigger, SplitText } from './core';
+import { $, $$, finePointer, gsap, M, ScrollTrigger, softEntry, SplitText } from './core';
 
 /** Judul dibuka per baris dari balik "masker" (line mask), kata naik berurutan. */
 function splitRise(el: Element, delay = 0, trigger?: Element) {
@@ -16,7 +16,7 @@ function splitRise(el: Element, delay = 0, trigger?: Element) {
 function hero() {
   const h = $('.hero');
   if (!h) return;
-  const copy = $('.hero__grid > .stack', h);
+  const copy = $('.lp-hero__copy', h);
   const h1 = $('h1', h);
   const tl = gsap.timeline({ defaults: { ease: M.ease } });
   if (copy) tl.from([...copy.children].filter((c) => c !== h1), { y: 26, autoAlpha: 0, duration: 1, stagger: 0.09 }, 0.35);
@@ -29,32 +29,19 @@ function hero() {
       },
     });
   }
-  // Kartu visual: muncul dengan pegas, lalu melayang pelan & bereaksi ke kursor
-  const art = $('.lp-hero__art', h);
-  if (art) tl.from(art, { y: 40, autoAlpha: 0, scale: 0.94, duration: 1.3 }, 0.1);
-  const floats = $$('.hero__visual .float', h);
-  tl.from(floats, { y: 70, autoAlpha: 0, scale: 0.9, rotate: (i) => [-3, 2.5, -2, 3][i % 4], duration: 1.1, stagger: 0.12, ease: 'back.out(1.3)' }, 0.25);
-  floats.forEach((f, i) => {
-    gsap.to(f, { y: i % 2 ? 10 : -10, rotate: i % 2 ? 0.6 : -0.6, duration: 3.2 + i * 0.7, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 1.4 + i * 0.2 });
-  });
-  const visual = $('.hero__visual', h);
-  if (visual) {
-    gsap.to(visual, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } });
-    if (finePointer()) {
-      const movers = floats.map((f, i) => ({ x: gsap.quickTo(f, 'x', { duration: 0.9, ease: 'power3.out' }), d: [14, -20, 26, -10][i % 4] }));
-      const onMove = (e: PointerEvent) => {
-        const r = h.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        movers.forEach((m) => m.x(nx * m.d));
-      };
-      h.addEventListener('pointermove', onMove);
-      return () => h.removeEventListener('pointermove', onMove);
-    }
-  }
+  // Layar aplikasi naik dari bawah panel, HP menyusul, lalu dua objek 3D melayang pelan
+  const shot = $('.lp-hero__shot', h), phone = $('.lp-hero__phone', h), objects = $$('.lp-hero__obj', h);
+  if (shot) tl.from(shot, { y: 90, autoAlpha: 0, duration: 1.3 }, 0.3);
+  if (phone) tl.from(phone, { y: 120, autoAlpha: 0, duration: 1.2 }, 0.55);
+  if (!objects.length) return;
+  tl.from(objects, { y: 40, autoAlpha: 0, scale: 0.85, duration: 1.1, stagger: 0.12 }, 0.5);
+  objects.forEach((o, i) => gsap.to(o, { yPercent: i ? 6 : -6, duration: 3.6 + i * 0.8, ease: 'sine.inOut', repeat: -1, yoyo: true }));
 }
 
 function sections() {
-  $$('.section-head, .doc-section > div:first-child').forEach((head) => {
+  // Yang sudah terlihat saat halaman berganti dibiarkan; hanya isi di bawah layar yang masuk saat digulir
+  const waits = (el: Element) => !softEntry() || el.getBoundingClientRect().top > innerHeight;
+  $$('.section-head, .doc-section > div:first-child').filter(waits).forEach((head) => {
     const title = $('h1, h2', head);
     const rest = [...head.children].filter((c) => c !== title);
     if (title) splitRise(title, 0.08, head);
@@ -62,8 +49,8 @@ function sections() {
   });
 
   // Kartu & blok konten masuk bergelombang saat terlihat
-  const items = $$('.section .grid > *, .section .faq > details, .section .container > .card, .section .container > .row, .doc-section > :not(:first-child)')
-    .filter((el) => !el.closest('.hero') && !el.closest('.section-head'));
+  const items = $$('.section .grid > *, .lp-chat__grid > *, .lp-bento > *, .lp-who__list > *, .lp-flow__grid, .section .faq > details, .section .container > .card, .section .container > .row, .doc-section > :not(:first-child)')
+    .filter((el) => !el.closest('.hero') && !el.closest('.section-head') && waits(el));
   gsap.set(items, { autoAlpha: 0, y: 56, scale: 0.97 });
   ScrollTrigger.batch(items, {
     start: 'top 88%',
@@ -79,44 +66,6 @@ function sections() {
 function fillBars(root: Element) {
   gsap.from(root.querySelectorAll('.progress__bar'), { scaleX: 0, transformOrigin: 'left center', duration: 1.3, ease: 'power3.out', delay: 0.25 });
   gsap.from(root.querySelectorAll('.chart__bar'), { scaleY: 0, transformOrigin: 'center bottom', duration: 1, ease: M.spring, stagger: 0.05, delay: 0.2 });
-}
-
-/** Deretan logo menjadi marquee tanpa ujung (berhenti saat hover; salinan disembunyikan dari pembaca layar). */
-function marquee() {
-  const row = $('.logos');
-  if (!row) return;
-  // Struktur dibangun sekali; tween dibuat ulang setiap kali efek dijalankan (dev/StrictMode menjalankannya dua kali)
-  let [track, clone] = $$('.logos__track', row);
-  if (!track) {
-    track = document.createElement('div');
-    track.className = 'logos__track';
-    track.append(...row.childNodes);
-    clone = track.cloneNode(true) as HTMLElement;
-    clone.setAttribute('aria-hidden', 'true');
-    row.classList.add('is-marquee');
-    row.append(track, clone);
-  }
-  const tween = gsap.to([track, clone], { xPercent: -100, duration: 28, ease: 'none', repeat: -1 });
-  const slow = () => gsap.to(tween, { timeScale: 0.15, duration: 0.6 });
-  const resume = () => gsap.to(tween, { timeScale: 1, duration: 0.6 });
-  row.addEventListener('mouseenter', slow);
-  row.addEventListener('mouseleave', resume);
-  return () => { row.removeEventListener('mouseenter', slow); row.removeEventListener('mouseleave', resume); };
-}
-
-/** Tombol utama besar sedikit "tertarik" ke kursor (maks. 2 per layar). */
-function magnetic() {
-  if (!finePointer()) return;
-  const offs: (() => void)[] = [];
-  $$('.hero .btn--lg, .cta-band .btn--lg').forEach((b) => {
-    const x = gsap.quickTo(b, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-    const y = gsap.quickTo(b, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-    const move = (e: PointerEvent) => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.25); y((e.clientY - r.top - r.height / 2) * 0.3); };
-    const leave = () => { x(0); y(0); };
-    b.addEventListener('pointermove', move); b.addEventListener('pointerleave', leave);
-    offs.push(() => { b.removeEventListener('pointermove', move); b.removeEventListener('pointerleave', leave); });
-  });
-  return () => offs.forEach((f) => f());
 }
 
 /** Kartu gelap: sorotan cahaya mengikuti kursor. */
@@ -155,7 +104,7 @@ function smartHeader() {
 }
 
 export function landing() {
-  const offs = [hero(), magnetic(), spotlight(), marquee()];
+  const offs = [softEntry() ? undefined : hero(), spotlight()];
   sections();
   smartHeader();
   return () => offs.forEach((f) => f?.());

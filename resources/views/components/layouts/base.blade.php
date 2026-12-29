@@ -9,8 +9,11 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ? "{$title} · Prapesan" : 'Prapesan' }}</title>
     <link rel="icon" href="{{ asset('icon.svg') }}" type="image/svg+xml">
-    {{-- Sebelum halaman tampil: tandai animasi aktif. Bila JS gagal, tanda dilepas setelah 2,5 detik. --}}
-    <script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('mo');setTimeout(function(){if(!window.__moReady)d.classList.remove('mo')},2500)}catch(e){}})()</script>
+    {{-- Sebelum halaman tampil: tandai animasi aktif. Bila JS gagal, tanda dilepas setelah 2,5 detik.
+         "soft" = datang dari halaman lain di situs ini dan browser mengurus transisinya, jadi isi langsung tampil. --}}
+    <script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('mo');if('CSSViewTransitionRule' in window&&document.referrer.indexOf(location.origin+'/')===0)d.classList.add('soft');setTimeout(function(){if(!window.__moReady)d.classList.remove('mo')},2500)}catch(e){}})()</script>
+    {{-- Halaman tujuan mulai diambil saat tautan ditekan, sebelum jari diangkat. --}}
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*/ekspor*"}},{"not":{"selector_matches":"[download], [data-act], [data-toast], [data-open], [target], .pager a"}}]},"eagerness":"conservative"}]}</script>
     @vite(['resources/css/app.css', 'resources/js/app.ts'])
 </head>
 <body>

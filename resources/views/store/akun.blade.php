@@ -28,7 +28,7 @@
             <a data-act="wa" data-phone="62{{ preg_replace('/\D/', '', $storeWhatsapp) }}" data-text="Halo Kak, saya {{ $partner->name }}, mau tanya soal PO." class="row gap-3" href="#" style="{{ $row }}"><x-icon name="chat" size="sm" /><span class="grow semibold small">Hubungi {{ $storeName }}</span><x-icon name="chevR" size="sm" /></a>
             <form method="post" action="{{ route('logout') }}">
                 @csrf
-                <button class="row gap-3 w-full" type="submit" style="{{ $row }};color:var(--danger);text-align:left"><x-icon name="logout" size="sm" /><span class="grow semibold small">Keluar</span></button>
+                <button class="press row gap-3 w-full" type="submit" style="{{ $row }};color:var(--danger);text-align:left"><x-icon name="logout" size="sm" /><span class="grow semibold small">Keluar</span></button>
             </form>
         </nav>
     </section>

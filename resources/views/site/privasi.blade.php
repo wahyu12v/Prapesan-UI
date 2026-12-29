@@ -2,7 +2,6 @@
     <section class="section section--tight">
         <div class="container">
             <div class="section-head section-head--left">
-                <span class="eyebrow">Legal</span>
                 <h1 class="display">Kebijakan privasi</h1>
                 <p class="lead">Data usaha dan pelanggan kamu adalah milik kamu. Halaman ini menjelaskan data apa yang kami simpan dan bagaimana kami menjaganya.</p>
                 <p class="small muted">Terakhir diperbarui 1 Maret 2027</p>

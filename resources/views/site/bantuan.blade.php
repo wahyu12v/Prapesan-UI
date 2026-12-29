@@ -2,7 +2,6 @@
     <section class="section section--tight">
         <div class="container">
             <div class="section-head section-head--left">
-                <span class="eyebrow">Pusat bantuan</span>
                 <h1 class="display">Ada yang bisa kami bantu?</h1>
                 <p class="lead">Panduan singkat untuk owner, admin, dan reseller. Tidak ketemu jawabannya? Tim kami siap membantu lewat WhatsApp.</p>
             </div>
@@ -12,15 +11,15 @@
                         <h2 class="h3">Memulai</h2>
                         <div class="faq" style="margin:0">
                             <details>
-                                <summary>Bagaimana cara membuka sesi PO pertama?</summary>
+                                <summary>Bagaimana cara membuka sesi PO pertama?<x-icon name="plus" /></summary>
                                 <p>Masuk ke Sesi PO → Buat sesi, isi nama dan tanggal tutup, pilih produk beserta kuotanya, lalu bagikan link PO ke grup WhatsApp mitra.</p>
                             </details>
                             <details>
-                                <summary>Bisakah memindahkan data dari spreadsheet?</summary>
+                                <summary>Bisakah memindahkan data dari spreadsheet?<x-icon name="plus" /></summary>
                                 <p>Bisa. Unduh template Excel di halaman Produk → Import, salin datanya, lalu unggah. Tim kami juga bisa membantu saat setup awal.</p>
                             </details>
                             <details>
-                                <summary>Berapa lama setup sampai siap dipakai?</summary>
+                                <summary>Berapa lama setup sampai siap dipakai?<x-icon name="plus" /></summary>
                                 <p>Rata-rata 15 menit: profil usaha, level harga, produk pertama, lalu undang mitra.</p>
                             </details>
                         </div>
@@ -29,15 +28,15 @@
                         <h2 class="h3">Pesanan &amp; pembayaran</h2>
                         <div class="faq" style="margin:0">
                             <details>
-                                <summary>Bagaimana DP terdeteksi otomatis?</summary>
+                                <summary>Bagaimana DP terdeteksi otomatis?<x-icon name="plus" /></summary>
                                 <p>Mitra membayar lewat Virtual Account atau QRIS. Begitu dana masuk, status pesanan berubah menjadi DP lunas tanpa perlu cek mutasi.</p>
                             </details>
                             <details>
-                                <summary>Mitra transfer manual, bagaimana mencatatnya?</summary>
+                                <summary>Mitra transfer manual, bagaimana mencatatnya?<x-icon name="plus" /></summary>
                                 <p>Buka Tagihan → Catat bayar pada invoice terkait, isi nominal dan metode, lalu tandai lunas.</p>
                             </details>
                             <details>
-                                <summary>Bisakah mengirim pengingat pelunasan?</summary>
+                                <summary>Bisakah mengirim pengingat pelunasan?<x-icon name="plus" /></summary>
                                 <p>Bisa, pengingat terkirim otomatis H-3 sebelum jatuh tempo. Kirim manual lewat tombol Kirim pengingat di halaman Pesanan atau Tagihan.</p>
                             </details>
                         </div>
@@ -46,11 +45,11 @@
                         <h2 class="h3">Mitra &amp; level harga</h2>
                         <div class="faq" style="margin:0">
                             <details>
-                                <summary>Bagaimana mitra melihat harga sesuai levelnya?</summary>
+                                <summary>Bagaimana mitra melihat harga sesuai levelnya?<x-icon name="plus" /></summary>
                                 <p>Setiap mitra masuk dengan akunnya sendiri. Katalog otomatis menampilkan harga sesuai level (Distributor, Agen, Reseller, atau Member).</p>
                             </details>
                             <details>
-                                <summary>Bisakah memberi harga khusus ke satu mitra?</summary>
+                                <summary>Bisakah memberi harga khusus ke satu mitra?<x-icon name="plus" /></summary>
                                 <p>Bisa. Buka detail mitra atau produk, pilih Harga khusus, lalu atur harga dan masa berlakunya.</p>
                             </details>
                         </div>
